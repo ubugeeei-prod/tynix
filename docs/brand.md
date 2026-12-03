@@ -129,7 +129,8 @@ Rules:
 The interface has one accent and one signal. **Glacier** carries links,
 buttons, focus and the current page. **Annotation Amber** has one job: it marks
 type-only syntax, everything the compiler erases. Everything else is cool
-neutral glass over a soft field of light. The mark keeps its own Nix blues and
+neutral glass: tiles on plain white paper in light mode, over faint fields of
+light in dark mode. The mark keeps its own Nix blues and
 Haskell purples; they belong to the logo files, not to the interface.
 
 ### Accent and signal
@@ -154,8 +155,8 @@ Haskell purples; they belong to the logo files, not to the interface.
 <div class="tx-swatch"><i style="background:#545B69"></i><b>Slate 600</b><code>#545B69</code></div>
 <div class="tx-swatch"><i style="background:#A3A9B5"></i><b>Slate 300</b><code>#A3A9B5</code></div>
 <div class="tx-swatch"><i style="background:#D5DAE2"></i><b>Line</b><code>#D5DAE2</code></div>
-<div class="tx-swatch"><i style="background:#F4F6F9"></i><b>Mist</b><code>#F4F6F9</code></div>
-<div class="tx-swatch"><i style="background:#E9ECF0"></i><b>Frost</b><code>#E9ECF0</code></div>
+<div class="tx-swatch"><i style="background:#F5F6F8"></i><b>Mist</b><code>#F5F6F8</code></div>
+<div class="tx-swatch"><i style="background:#FFFFFF"></i><b>Paper</b><code>#FFFFFF</code></div>
 </div>
 
 ### Theme tokens
@@ -164,8 +165,8 @@ Haskell purples; they belong to the logo files, not to the interface.
 | --- | --- | --- |
 | `primary` | Glacier `#2457C5` | Glacier Light `#8FB2FF` |
 | `primaryHover` | Glacier Deep `#183F99` | `#B8CDFF` |
-| `background` | Frost `#E9ECF0` | Ink 950 `#0B0D11` |
-| `backgroundAlt` | Mist `#F4F6F9` | Ink 850 `#141820` |
+| `background` | Paper `#FFFFFF` | Ink 950 `#0B0D11` |
+| `backgroundAlt` | Mist `#F5F6F8` | Ink 850 `#141820` |
 | `text` | `#0F1218` | `#E7E9EE` |
 | `textMuted` | Slate 600 `#545B69` | Slate 300 `#A3A9B5` |
 | `border` | Line `#D5DAE2` | Ink 700 `#262C38` |
@@ -173,35 +174,39 @@ Haskell purples; they belong to the logo files, not to the interface.
 
 ### Glass
 
-Surfaces are frosted tiles, not flat panels. The page background is Frost (or
-Ink 950) under three large, desaturated fields of light (steel, sand and sage)
-so the tiles have something soft to refract. The fields never form a visible
-shape.
+Surfaces are tiles. In light mode the page is plain white Paper with no tint
+or gradient; tiles are white with a hairline edge and a soft shadow, and the
+header frosts the content that scrolls under it. In dark mode the page is Ink
+950 under three faint, desaturated fields of light (steel, sand and sage) that
+the dark glass refracts; the fields never form a visible shape.
 
 | Token | Light | Dark | Use |
 | --- | --- | --- | --- |
-| `--tx-glass` | white 56% | `#181C24` 58% | header, sidebar, article, section index, home tiles |
-| `--tx-glass-strong` | white 82% | `#1C2029` 82% | search dialog, hovered tiles, phone drawer |
-| `--tx-raised` | white 88% | white 8.5% | the current page, diagram boxes, copy buttons |
-| `--tx-well` | ink 4.5% | white 4.5% | anything grouped inside a tile: chapters, commands, callouts, tables |
-| `--tx-edge` | white 72% | white 7% | the 1 px light edge on each tile |
+| `--tx-glass` | white 80% | `#181C24` 58% | header, sidebar, article, section index, home tiles |
+| `--tx-glass-strong` | white | `#1C2029` 82% | search dialog, hovered tiles, phone drawer |
+| `--tx-raised` | white | white 8.5% | diagram boxes, copy buttons |
+| `--tx-well` | ink 4% | white 4.5% | anything grouped inside a tile: chapters, commands, callouts, tables |
+| `--tx-edge` | ink 8% | white 7% | the 1 px edge on each tile |
 
-Tiles float at a 12 px gap (8 px on phones) with a 20 px radius; wells inside
-them use 14 px, controls 9 px or a full pill.
+Tiles float at a 12 px gap (8 px on phones) with a 10 px radius, inside one
+centred frame at most 1480 px wide so the sidebar and section index stay
+close to the article on wide displays. Wells and code
+blocks inside them use 6 px, buttons and other controls 4 px. Keep corners
+tight: no pills and no soft, bubbly rounding.
 
 ### Contrast
 
 All text pairings meet WCAG 2.2 AA (4.5:1 for body text); most meet AAA.
-Light values are measured on glass over Frost (about `#F3F5F8`), dark values
-on glass over Ink 950 (about `#13161C`).
+Light values are measured on Paper, dark values on glass over Ink 950 (about
+`#13161C`).
 
 | Pair | Ratio |
 | --- | --- |
-| text `#0F1218` on light glass | 17.17:1 |
-| Slate 600 on light glass | 6.25:1 |
-| Glacier on light glass (links) | 5.93:1 |
+| text `#0F1218` on Paper | 18.75:1 |
+| Slate 600 on Paper | 6.82:1 |
+| Glacier on Paper (links) | 6.47:1 |
 | white on Glacier (buttons) | 6.47:1 |
-| Amber 700 on light glass | 5.43:1 |
+| Amber 700 on Paper | 5.93:1 |
 | `#E7E9EE` on dark glass | 14.91:1 |
 | Slate 300 on dark glass | 7.68:1 |
 | Glacier Light on dark glass (dark-mode links) | 8.61:1 |

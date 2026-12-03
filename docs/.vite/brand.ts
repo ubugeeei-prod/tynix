@@ -28,21 +28,16 @@ export const palette = {
   slate600: "#545B69",
   slate400: "#7A8292",
   slate300: "#A3A9B5",
-  frost: "#E9ECF0",
-  mist: "#F4F6F9",
+  paper: "#FFFFFF",
+  mist: "#F5F6F8",
   line: "#D5DAE2",
   text: "#0F1218",
   textDark: "#E7E9EE",
 } as const;
 
-// Light fields behind the glass. They are what the tiles refract, so they stay
-// large, soft and low in saturation: never a visible shape.
+// Dark mode only: faint fields of light behind the glass, so the dark tiles
+// have something to refract. Light mode is plain paper.
 const ambient = {
-  light: [
-    "rgba(140, 170, 220, 0.42)",
-    "rgba(222, 196, 160, 0.36)",
-    "rgba(150, 196, 176, 0.32)",
-  ],
   dark: [
     "rgba(64, 98, 170, 0.26)",
     "rgba(150, 110, 60, 0.14)",
@@ -80,7 +75,7 @@ export const themeColors = {
   light: {
     primary: palette.glacier,
     primaryHover: palette.glacierDeep,
-    background: palette.frost,
+    background: palette.paper,
     backgroundAlt: palette.mist,
     text: palette.text,
     textMuted: palette.slate600,
@@ -106,7 +101,7 @@ const tagline = "Gradual types for Nix";
 export const headHtml = [
   '<link rel="icon" href="/favicon.svg" type="image/svg+xml">',
   '<link rel="apple-touch-icon" href="/apple-touch-icon.png">',
-  `<meta name="theme-color" content="${palette.frost}" media="(prefers-color-scheme: light)">`,
+  `<meta name="theme-color" content="${palette.paper}" media="(prefers-color-scheme: light)">`,
   `<meta name="theme-color" content="${palette.ink950}" media="(prefers-color-scheme: dark)">`,
   '<meta property="og:site_name" content="tynix">',
   '<meta property="og:image:width" content="1200">',
@@ -170,30 +165,33 @@ const css = String.raw;
 
 // CSS layered on top of the Ox Content default theme.
 //
-// Layout model: the page is a field of soft light, and everything on it is a
-// frosted tile floating at a fixed gap — the header, the sidebar, the article,
+// Layout model: a plain page (paper in light mode, faint fields of light in
+// dark mode), and everything on it is a frosted tile floating at a fixed gap — the header, the sidebar, the article,
 // the section index. Tiles never draw rules between their contents; grouping
 // comes from nested wells, spacing and type.
 export const themeCss = css`
   :root {
     --tx-gap: 12px;
-    --tx-radius: 20px;
-    --tx-radius-md: 14px;
-    --tx-radius-sm: 9px;
-    --tx-ambient: ${fields(ambient.light)};
-    --tx-glass: rgba(255, 255, 255, 0.56);
-    --tx-glass-strong: rgba(255, 255, 255, 0.82);
-    --tx-raised: rgba(255, 255, 255, 0.88);
-    --tx-well: rgba(15, 18, 24, 0.045);
-    --tx-well-hover: rgba(15, 18, 24, 0.075);
-    --tx-edge: rgba(255, 255, 255, 0.72);
+    --tx-radius: 10px;
+    --tx-radius-md: 6px;
+    --tx-radius-sm: 4px;
+    --tx-ambient: none;
+    --tx-glass: rgba(255, 255, 255, 0.8);
+    --tx-glass-strong: #ffffff;
+    --tx-raised: #ffffff;
+    --tx-well: rgba(15, 18, 24, 0.04);
+    --tx-well-hover: rgba(15, 18, 24, 0.07);
+    --tx-edge: rgba(15, 18, 24, 0.08);
     --tx-shadow:
-      0 1px 2px rgba(15, 18, 24, 0.04), 0 16px 40px -18px rgba(15, 18, 24, 0.16);
+      0 1px 2px rgba(15, 18, 24, 0.04), 0 8px 24px -14px rgba(15, 18, 24, 0.14);
     --tx-blur: blur(22px) saturate(160%);
     --tx-amber: ${palette.amber};
     --tx-amber-text: ${palette.amber700};
     --tx-important: ${palette.ember};
-    --tx-measure: 46rem;
+    /* Everything sits in one centred frame, so a wide display does not push
+       the sidebar and section index out to its edges. */
+    --tx-frame: 1480px;
+    --tx-inset: max(var(--tx-gap), calc((100vw - var(--tx-frame)) / 2));
     --octc-header-height: calc(56px + var(--tx-gap));
     --octc-toc-width: 14rem;
     --octc-toc-gap: var(--tx-gap);
@@ -261,11 +259,11 @@ export const themeCss = css`
   /* ---------- Header ---------- */
   .header {
     top: var(--tx-gap);
-    left: var(--tx-gap);
-    right: var(--tx-gap);
+    left: var(--tx-inset);
+    right: var(--tx-inset);
     height: 56px;
     padding: 0 0.75rem 0 1rem;
-    border-radius: var(--tx-radius-md);
+    border-radius: var(--tx-radius);
   }
   .header-title {
     font-size: 1.2rem;
@@ -342,8 +340,11 @@ export const themeCss = css`
   }
   .nav-link.active,
   .nav-link.active:hover {
-    background: var(--tx-raised) !important;
-    box-shadow: 0 1px 2px rgba(15, 18, 24, 0.06);
+    background: color-mix(
+      in srgb,
+      var(--octc-color-primary) 10%,
+      transparent
+    ) !important;
     color: var(--octc-color-primary) !important;
     font-weight: 600;
   }
@@ -359,20 +360,21 @@ export const themeCss = css`
     padding: var(--tx-gap);
   }
   .main > .content {
-    max-width: calc(var(--tx-measure) + 7rem);
-    margin: 0 auto;
+    max-width: none;
+    margin: 0;
     padding: 3rem 3.5rem 2.5rem;
     border-radius: var(--tx-radius);
   }
   @media (min-width: 960px) {
     .sidebar {
       top: calc(var(--octc-header-height) + var(--tx-gap));
-      left: var(--tx-gap);
+      left: var(--tx-inset);
       bottom: var(--tx-gap);
       width: var(--octc-sidebar-width);
     }
     .main {
-      margin-left: calc(var(--octc-sidebar-width) + var(--tx-gap));
+      margin-left: calc(var(--tx-inset) + var(--octc-sidebar-width));
+      padding-right: var(--tx-inset);
     }
   }
 
@@ -447,7 +449,7 @@ export const themeCss = css`
     font-family: var(--octc-font-mono);
     font-size: 0.86em;
     padding: 0.14em 0.4em;
-    border-radius: 6px;
+    border-radius: 3px;
     border: 0;
     background: var(--tx-well);
     color: var(--octc-color-text);
@@ -528,7 +530,7 @@ export const themeCss = css`
     align-items: center;
     min-height: 1.9rem;
     padding: 0 0.75rem;
-    border-radius: 999px;
+    border-radius: var(--tx-radius-sm);
     border: 0;
     background: rgba(255, 255, 255, 0.07);
     color: ${palette.slate300};
@@ -693,13 +695,15 @@ export const themeCss = css`
     .tx-toc {
       display: block;
       top: calc(var(--octc-header-height) + var(--tx-gap));
-      right: var(--tx-gap);
+      right: var(--tx-inset);
       bottom: auto;
       max-height: calc(100vh - var(--octc-header-height) - 2 * var(--tx-gap));
       width: var(--octc-toc-width);
     }
     .main.main--with-toc {
-      padding-right: calc(var(--octc-toc-width) + 2 * var(--tx-gap));
+      padding-right: calc(
+        var(--tx-inset) + var(--octc-toc-width) + var(--tx-gap)
+      );
     }
     .tx-page-index {
       display: none;
@@ -764,7 +768,7 @@ export const themeCss = css`
     }
     .main > .content {
       padding: 1.75rem 1.25rem 1.5rem;
-      border-radius: var(--tx-radius-md);
+      border-radius: var(--tx-radius);
     }
     .content h1 {
       font-size: 2rem;
@@ -800,7 +804,7 @@ export const themeCss = css`
   .content ol:not(.tx-chapters > ol) > li {
     margin: 0;
     padding: 0.7rem 1.05rem;
-    border-radius: 5px;
+    border-radius: 2px;
     background: var(--tx-well);
     line-height: 1.6;
   }
@@ -1044,12 +1048,10 @@ export const themeCss = css`
   }
 
   /* ---------- Documentation entry: a bento of tiles ---------- */
-  .entry-page .main {
-    padding: var(--tx-gap);
-    margin-left: 0;
-  }
+  .entry-page .main,
   .entry-page .main.main--with-toc {
-    padding-right: var(--tx-gap);
+    padding: var(--tx-gap) var(--tx-inset);
+    margin-left: 0;
   }
   .entry-page .toc {
     display: none !important;
@@ -1069,8 +1071,7 @@ export const themeCss = css`
     margin: 0;
   }
   .tx-home {
-    width: min(1120px, 100%);
-    margin-inline: auto;
+    width: 100%;
     padding-top: calc(var(--tx-gap) * 2);
   }
   .tx-bento {
@@ -1144,7 +1145,7 @@ export const themeCss = css`
     align-items: center;
     min-height: 2.6rem;
     padding: 0 1.1rem;
-    border-radius: 999px;
+    border-radius: var(--tx-radius-sm);
     background: var(--tx-well);
     color: var(--octc-color-text);
     font-size: 0.9rem;
