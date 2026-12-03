@@ -55,7 +55,7 @@
   5 ")" meta.macro.tynix punctuation.section.parens.end.tynix
   5 ";" meta.macro.tynix punctuation.terminator.tynix
   6 "}" meta.macro.tynix punctuation.section.braces.end.tynix
-  6 ";" punctuation.terminator.tynix
+  6 ";" meta.macro.tynix punctuation.terminator.statement.tynix
   8 "let" keyword.other.let.tynix
   9 "log" meta.signature.tynix entity.name.function.tynix
   9 "::" meta.signature.tynix keyword.operator.type.annotation.tynix

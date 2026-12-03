@@ -85,7 +85,7 @@ The mark brings together the two languages tynix sits between:
   logo, and the arms alternate Nix blues with Haskell purples.
 - **tynix**: the ring holds `::`, the type annotation tynix shares with Haskell,
   drawn as two slanted bars in Annotation Amber, the color the docs use for
-  erased type syntax.
+  type names.
 
 The geometry lives in `scripts/generate-brand.ts`; edit it there and run
 `vp run generate:brand` to regenerate every SVG and PNG below.
@@ -231,25 +231,30 @@ so `->` and `::` read exactly as typed. The wordmark is custom drawn.
 ## Code theme: tynix ink
 
 Code blocks are always Ink 900 so the semantic colors work the same in both
-site themes. The theme, `tynix ink`, follows one idea: **amber is for anything
-the compiler erases.** Every other hue is cool and quiet so that the amber is
-the only thing that stands out.
+site themes. In `tynix ink`, **type names are amber**. The rest of the type
+layer is colored by role, as value code is: `type`, `forall` and `as` are
+keywords, type variables are parameters, field names are attributes, and
+`::`, `->` and `|` are punctuation. A signature reads as an annotation on the
+binding it names, not as a block of one color.
 
 | Token | Color |
 | --- | --- |
-| type-only syntax: `::`, `type`, `declare`, `forall`, `extends`, `infer`, `as`, type names | Annotation Amber `#F2B441` |
+| type names: `String`, `List`, `User`, effects such as `Trace` | Annotation Amber `#F2B441` |
 | gradual types: `dynamic`, `unknown`, `any` | Annotation Amber, italic |
-| keywords: `let`, `in`, `if`, `with`, `rec`, `inherit`, `import` | `#8CB2FF` |
-| strings and paths | `#A6D6B8` |
-| attribute names, numbers, `true`, `false`, `null` | `#7FD0DC` |
-| lambda parameters | `#D9B7C9` |
+| type variables: `a` in `forall a. a -> a`, capture sets | `#D9B7C9`, italic |
+| keywords: `let`, `in`, `if`, `with`, `rec`, `inherit`, `import`, `type`, `declare`, `forall`, `extends`, `infer`, `as` | `#8CB2FF` |
+| strings, paths and literal string types | `#A6D6B8` |
+| attribute and field names (bound, selected, declared), builtins, numbers, `true`, `false`, `null` | `#7FD0DC` |
+| lambda parameters and formals | `#D9B7C9` |
 | comments | `#7A8292`, italic |
 | `# @tynix-ignore` / `# @tynix-expected` | `#E4E7ED`, semibold |
-| operators and punctuation | `#7F8798` |
+| operators and punctuation, including `::`, `->`, `\|` | `#7F8798` |
 | plain text | `#D5D9E1` |
 
 The colors are Ox Content theme tokens (`--octc-syntax-*`), so blocks the
-built-in highlighter paints (nix, bash, json, yaml, ts) use the same palette.
+built-in highlighter paints (bash, yaml, ts) use the same palette. `nix` blocks
+are painted by the tynix grammar, so a `.tynix` file and the `.nix` it
+compiles to are colored by the same rules.
 
 ```tynix
 type Package = { pname :: String; version :: String; };
@@ -261,11 +266,10 @@ let
 in describe hello
 ```
 
-The TextMate grammar used for docs highlighting lives in
-[`docs/.vite/tynix-grammar.ts`](https://github.com/ubugeeei-prod/tynix/blob/main/docs/.vite/tynix-grammar.ts),
+The docs use the same TextMate grammar as the VS Code extension,
+[`editors/vscode/syntaxes/tynix.tmLanguage.json`](https://github.com/ubugeeei-prod/tynix/blob/main/editors/vscode/syntaxes/tynix.tmLanguage.json),
 and [`docs/.vite/highlight.ts`](https://github.com/ubugeeei-prod/tynix/blob/main/docs/.vite/highlight.ts)
-applies it after the site is built. Editors get semantic highlighting from the
-language server instead.
+maps its scopes to these tokens after the site is built.
 
 ## Imagery and layout
 

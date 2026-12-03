@@ -14,6 +14,7 @@ on:
       - "vite.config.ts"
       - "vite.docs.config.ts"
       - "docs/.vite/**"
+      - "editors/vscode/syntaxes/tynix.tmLanguage.json"
       - "deploy/docs/**"
       - ".github/workflows/docs.yml"
       - ".markdownlint.jsonc"
@@ -170,8 +171,8 @@ jobs:
       - name: Install workspace dependencies
         run: nix develop --accept-flake-config --command pnpm install --frozen-lockfile
 
-      - name: Check documentation navigation
-        run: nix develop --accept-flake-config --command node --experimental-strip-types --test docs/.vite/navigation.spec.ts
+      - name: Check documentation navigation and code highlighting
+        run: nix develop --accept-flake-config --command node --experimental-strip-types --test docs/.vite/navigation.spec.ts docs/.vite/highlight.spec.ts
 
       - name: Build Ox Content docs (same command as Workers Builds)
         run: nix develop --accept-flake-config --command pnpm run docs:build

@@ -126,6 +126,48 @@ test("casts and typed binders", async () => {
   await assertScope("has-as = 1;", "has-as", "entity.other.attribute-name");
 });
 
+test("typed lambda formals", async () => {
+  const src =
+    '{ port :: Int, host ? "localhost", tags :: List String ? [ ] }: { inherit port; b = 2; }';
+  await assertScope(src, "port", "variable.parameter");
+  await assertScope(src, "Int", "support.type.primitive");
+  await assertScope(src, "host", "variable.parameter");
+  await assertScope(src, "List", "support.type.builtin");
+  await assertScope(src, "?", "keyword.operator.default");
+  // The annotation ends at the formal: the body is back to plain Nix.
+  const body = await scopesOf(src, "b");
+  assert.ok(!body.some((s) => s.startsWith("meta.signature")), body.join(" "));
+  assert.ok(
+    !body.some((s) => s.startsWith("meta.parameter.typed")),
+    body.join(" "),
+  );
+  await assertScope(src, "b", "entity.other.attribute-name");
+  // A field ending in `;` is still an attribute-set signature.
+  await assertScope("{ a :: Int; a = 1; }", "a", "entity.name.function");
+});
+
+test("unary minus and dynamic attribute names", async () => {
+  await assertScope("x = -3;", "3", "constant.numeric.integer");
+  await assertScope("x = -1.5;", "1.5", "constant.numeric.float");
+  // `x-3` is one identifier.
+  await assertScope("x-3", "x-3", "variable.other.readwrite");
+  for (const src of [
+    "cfg.${key}.port",
+    "cfg ? ${key}",
+    "{ a = cfg.${key}; }",
+  ]) {
+    const key = await scopesOf(src, "key");
+    assert.ok(
+      key.some((s) => s.startsWith("meta.embedded.interpolation")),
+      key.join(" "),
+    );
+    assert.ok(
+      !key.some((s) => s.startsWith("variable.parameter")),
+      key.join(" "),
+    );
+  }
+});
+
 test("diagnostic directives", async () => {
   await assertScope(
     "# @tynix-ignore\nx",

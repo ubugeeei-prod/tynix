@@ -16,6 +16,7 @@ let
   fromUnknown = 1;
 
   mkGreeting = { name, greeting ? "hi", ... }: "${greeting} ${name}";
+  mkTyped = { name :: String, greeting ? "hi", ... }: "${greeting} ${name}";
   widened = 1 as Number;
   narrowed = payload as { value :: String; };
   chained = (import ./opaque.nix) as dynamic as Int;

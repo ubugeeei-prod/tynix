@@ -32,7 +32,7 @@ Concrete unrelated casts remain errors.
 
 Attribute sets are compared structurally rather than nominally.
 
-```tynix
+```tynix-type
 { name :: String; version :: String; } <: { name :: String; }
 ```
 
@@ -40,7 +40,7 @@ Function types are contravariant in arguments and covariant in results.
 
 Records can also be **open** and have **optional fields**:
 
-```tynix
+```tynix-type
 { name :: String; ... }
 { name :: String; version? :: String; }
 forall r. { ...r } -> { tag :: String; ...r }
@@ -56,7 +56,7 @@ fields fit `T`.
 
 Union types are included to support partial adoption.
 
-```tynix
+```tynix-type
 String | Int
 ```
 
@@ -101,7 +101,7 @@ type ReturnOf f = f extends (infer a -> infer r) ? r : dynamic;
 
 Lists can be preserved more precisely as indexed containers:
 
-```tynix
+```tynix-type
 Vec 3 Int
 Matrix 2 4 Float
 Tensor [2 3 4] Number
@@ -139,7 +139,7 @@ in xs
 
 `tynix` supports a small numeric refinement surface:
 
-```tynix
+```tynix-type
 Nat
 Range 0 100 Int
 Range 0.0 1.0 Float
@@ -172,7 +172,7 @@ in xs
 
 Units are modeled as lightweight phantom wrappers over validated values:
 
-```tynix
+```tynix-type
 Unit "ms" (Range 0 5000 Nat)
 Unit "MiB" Int
 ```

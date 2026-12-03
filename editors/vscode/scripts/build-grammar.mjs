@@ -27,6 +27,8 @@ const IDENT = String.raw`[A-Za-z_][A-Za-z0-9_'\-]*`;
 const ID_CHAR = String.raw`[A-Za-z0-9_'\-]`;
 /** Left boundary: not preceded by an identifier char or a selector dot. */
 const L = String.raw`(?<![A-Za-z0-9_'\-.])`;
+/** Left boundary for numbers: `-3` is unary minus on 3, `x-3` an identifier. */
+const NUM_L = String.raw`(?<![A-Za-z0-9_'.])(?<![A-Za-z0-9_']-)`;
 /** Right boundary: not followed by an identifier char. */
 const R = String.raw`(?!${ID_CHAR})`;
 /** A double-quoted string on a single line (used inside lookaheads). */
@@ -218,8 +220,12 @@ const grammar = {
         2: { name: scope("entity.name.function.macro") },
         3: { name: scope("punctuation.section.braces.begin") },
       },
-      end: String.raw`\}`,
-      endCaptures: { 0: { name: scope("punctuation.section.braces.end") } },
+      // The definition owns its trailing `;`, like `type` and `declare`.
+      end: String.raw`(\})(?:\s*(;))?`,
+      endCaptures: {
+        1: { name: scope("punctuation.section.braces.end") },
+        2: { name: scope("punctuation.terminator.statement") },
+      },
       patterns: [
         { include: "#comments" },
         { match: "=>", name: scope("keyword.operator.macro.rule") },
@@ -298,6 +304,7 @@ const grammar = {
         { include: "#macro-call" },
         { include: "#metavariable" },
         { include: "#lambda-head" },
+        { include: "#interpolation" },
         { include: "#braces" },
         { include: "#brackets" },
         { include: "#parens" },
@@ -334,11 +341,11 @@ const grammar = {
     number: {
       patterns: [
         {
-          match: String.raw`${L}(?:\d+\.\d*|\.\d+)(?:[eE][+-]?\d+)?(?![A-Za-z0-9_'.])`,
+          match: String.raw`${NUM_L}(?:\d+\.\d*|\.\d+)(?:[eE][+-]?\d+)?(?![A-Za-z0-9_'.])`,
           name: scope("constant.numeric.float"),
         },
         {
-          match: String.raw`${L}\d+(?![A-Za-z0-9_'.])`,
+          match: String.raw`${NUM_L}\d+(?![A-Za-z0-9_'.])`,
           name: scope("constant.numeric.integer"),
         },
       ],
@@ -576,8 +583,21 @@ const grammar = {
     formal: {
       patterns: [
         {
+          comment:
+            'a typed lambda formal: `{ name :: String, version ? "1" }`. The type runs to the next `,`, `}` or default `?`; a field followed by `;` is an attribute-set signature instead.',
+          name: scope("meta.parameter.typed"),
+          begin: String.raw`(?:(?<=[{,])(?<!\$\{)|^)\s*(?!(?:inherit|let|in|if|then|else|with|assert|rec|or|import|true|false|null)${R})(${IDENT})\s*(::)(?!:)(?=[^;]*[,}])`,
+          beginCaptures: {
+            1: { name: scope("variable.parameter") },
+            2: { name: scope("keyword.operator.type.annotation") },
+          },
+          end: String.raw`(?=[,}])|(\?)`,
+          endCaptures: { 1: { name: scope("keyword.operator.default") } },
+          patterns: [{ include: "#type" }],
+        },
+        {
           comment: "an item of a lambda formals list",
-          match: String.raw`(?:(?<=[{,])|^)\s*(?!(?:inherit|let|in|if|then|else|with|assert|rec|or|import|true|false|null)${R})(${IDENT})(?:\s*(\?)|(?=\s*(?:,|\}|$)))`,
+          match: String.raw`(?:(?<=[{,])(?<!\$\{)|^)\s*(?!(?:inherit|let|in|if|then|else|with|assert|rec|or|import|true|false|null)${R})(${IDENT})(?:\s*(\?)|(?=\s*(?:,|\}|$)))`,
           captures: {
             1: { name: scope("variable.parameter") },
             2: { name: scope("keyword.operator.default") },

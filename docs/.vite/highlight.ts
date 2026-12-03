@@ -1,130 +1,148 @@
 // Code block post-processing for the built docs site.
 //
 // Ox Content 3 highlights fenced code with its native tree-sitter engine. That
-// engine covers nix, bash, json, ts, yaml and friends, but it has no tynix
-// grammar and no way to register one, so ```tynix fences come out as plain
-// `<pre><code>`. This pass runs over the generated HTML after the SSG step:
+// engine has no tynix grammar and no way to register one, so this pass runs
+// over the generated HTML after the SSG step:
 //
-// 1. Highlights `tynix` / `d.tynix` blocks with the TextMate grammar in
-//    `tynix-grammar.ts` (through Shiki's core + JavaScript regex engine) and
-//    emits the same `ox-highlight css-variables` markup the native engine
-//    does, so every block is painted by the same `--octc-syntax-*` tokens
-//    (see `codeTokens` in brand.ts). Type-only syntax gets its own
-//    `--octc-syntax-token-annotation` token: the amber that marks "erased".
-// 2. Renders any other block the native engine declined (for example `ebnf`)
+// 1. Highlights `tynix`, `d.tynix` and `nix` blocks with the TextMate grammar
+//    the VS Code extension ships (editors/vscode/syntaxes, generated and
+//    tested by editors/vscode/scripts/build-grammar.mjs), so the docs colour
+//    code exactly as the editor scopes it. Nix goes through the same grammar
+//    (tynix is a superset), so a `.tynix` block and the `.nix` it compiles to
+//    are painted by the same rules. `tynix-type` blocks hold bare types such
+//    as `Int -> Int` and start in the grammar's type context.
+// 2. Maps scopes to the `--octc-syntax-*` tokens in `scopeRules` below. Type
+//    names are Annotation Amber; the rest of the type syntax is coloured like
+//    value code (keywords, parameters, punctuation).
+// 3. Renders any other block the native engine declined (for example `ebnf`)
 //    as plain foreground text so it still sits on the themed surface.
-// 3. Wraps every block in a `.tx-code` frame with a filename/language bar and
+// 4. Wraps every block in a `.tx-code` frame with a filename/language bar and
 //    a copy button (wired up by `themeJs` in brand.ts).
 import { readdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { createHighlighterCore, type HighlighterCore } from "@shikijs/core";
+import {
+  createHighlighterCore,
+  type HighlighterCore,
+  type ThemedTokenExplanation,
+} from "@shikijs/core";
 import { createJavaScriptRegexEngine } from "@shikijs/engine-javascript";
+import tynixGrammar from "../../editors/vscode/syntaxes/tynix.tmLanguage.json" with { type: "json" };
 import { processNavigation } from "./navigation.ts";
-import { tynixGrammar } from "./tynix-grammar.ts";
 
-// Shiki needs concrete colours, so the theme paints each token class with a
-// sentinel colour that is mapped back to a CSS custom property below.
-const tokenVars = [
-  "foreground",
-  "token-comment",
-  "token-keyword",
-  "token-string",
-  "token-string-expression",
-  "token-constant",
-  "token-function",
-  "token-parameter",
-  "token-punctuation",
-  "token-annotation",
-] as const;
-type TokenVar = (typeof tokenVars)[number];
-const sentinel = (name: TokenVar) =>
-  `#0000${tokenVars.indexOf(name).toString(16).padStart(2, "0")}`;
-const varFor = new Map(tokenVars.map((name) => [sentinel(name), name]));
+export type TokenVar =
+  | "foreground"
+  | "token-comment"
+  | "token-keyword"
+  | "token-string"
+  | "token-string-expression"
+  | "token-constant"
+  | "token-function"
+  | "token-parameter"
+  | "token-punctuation"
+  | "token-annotation";
+export type Paint = { color: TokenVar; italic?: boolean; bold?: boolean };
 
-const annotationScopes = [
-  "keyword.other.type.tynix",
-  "keyword.operator.annotation.tynix",
-  "keyword.operator.type.tynix",
-  "entity.name.type",
-  "entity.name.type.alias.tynix",
-  "variable.parameter.type.tynix",
-  "punctuation.definition.type.record.tynix",
-  "punctuation.terminator.type.tynix",
-];
+// The same repository, entered at its `type` rule: for blocks that show a
+// type on its own (`Int -> Int`, `{ name :: String; }`).
+const typeGrammar = {
+  ...tynixGrammar,
+  name: "tynix-type",
+  scopeName: "source.tynix-type",
+  patterns: [{ include: "#comments" }, { include: "#type" }],
+};
 
-const sentinelTheme = {
-  name: "tynix-tokens",
-  type: "dark" as const,
-  colors: {
-    "editor.background": "#000000",
-    "editor.foreground": sentinel("foreground"),
-  },
-  settings: [
-    { settings: { foreground: sentinel("foreground") } },
-    {
-      scope: ["comment", "punctuation.definition.comment"],
-      settings: { foreground: sentinel("token-comment"), fontStyle: "italic" },
-    },
-    {
-      scope: ["keyword.control.directive.tynix"],
-      settings: { foreground: sentinel("token-function"), fontStyle: "bold" },
-    },
-    {
-      scope: ["keyword", "support.function.import"],
-      settings: { foreground: sentinel("token-keyword") },
-    },
-    {
-      scope: ["string", "string.unquoted.path"],
-      settings: { foreground: sentinel("token-string") },
-    },
-    {
-      scope: ["constant.character.escape"],
-      settings: { foreground: sentinel("token-string-expression") },
-    },
-    {
-      scope: ["punctuation.section.embedded"],
-      settings: { foreground: sentinel("token-punctuation") },
-    },
-    {
-      scope: [
-        "constant.numeric",
-        "constant.language",
-        "variable.other.property",
-        "support.variable",
-      ],
-      settings: { foreground: sentinel("token-constant") },
-    },
-    {
-      scope: ["variable.parameter"],
-      settings: { foreground: sentinel("token-parameter") },
-    },
-    {
-      scope: ["keyword.operator", "punctuation"],
-      settings: { foreground: sentinel("token-punctuation") },
-    },
-    {
-      scope: annotationScopes,
-      settings: { foreground: sentinel("token-annotation") },
-    },
-    {
-      scope: ["support.type.gradual.tynix"],
-      settings: {
-        foreground: sentinel("token-annotation"),
-        fontStyle: "italic",
-      },
-    },
-  ],
+/** Fence languages this pass highlights itself, and the grammar for each. */
+export const grammarFor: Record<string, string> = {
+  tynix: "tynix",
+  "d.tynix": "tynix",
+  nix: "tynix",
+  "tynix-type": "tynix-type",
 };
 
 let highlighter: Promise<HighlighterCore> | undefined;
 function getHighlighter(): Promise<HighlighterCore> {
   highlighter ??= createHighlighterCore({
-    themes: [sentinelTheme],
-    langs: [tynixGrammar as never],
-    engine: createJavaScriptRegexEngine({ forgiving: true }),
+    themes: [{ name: "scopes", type: "dark", settings: [] }],
+    langs: [tynixGrammar as never, typeGrammar as never],
+    engine: createJavaScriptRegexEngine(),
   });
   return highlighter;
 }
+
+// Scope (without its `.tynix` suffix) to paint, tried from the innermost
+// scope outwards. Type-level syntax gets the same structure as value code:
+// type names are amber, type-level keywords are keywords, type variables
+// are parameters, and `::`, `->`, `|` are punctuation.
+const scopeRules: [RegExp, Paint][] = [
+  [/^keyword\.control\.directive$/, { color: "token-function", bold: true }],
+  [
+    /^(?:comment|punctuation\.definition\.comment)\b/,
+    { color: "token-comment", italic: true },
+  ],
+  [/^meta\.embedded\.interpolation$/, { color: "foreground" }],
+  [/^punctuation\.section\.embedded/, { color: "token-punctuation" }],
+  [/^constant\.character\.escape/, { color: "token-string-expression" }],
+  [/^(?:string|punctuation\.definition\.string)\b/, { color: "token-string" }],
+  // Types.
+  [
+    /^support\.type\.primitive\.gradual$/,
+    { color: "token-annotation", italic: true },
+  ],
+  [
+    /^(?:entity\.name\.type(?:\.alias)?|support\.type\.(?:primitive|builtin|effect|kind|fragment))$/,
+    { color: "token-annotation" },
+  ],
+  [
+    /^(?:entity\.name\.type\.parameter|variable\.other\.capture|variable\.other\.metavariable)$/,
+    { color: "token-parameter", italic: true },
+  ],
+  [/^entity\.name\.function\.macro$/, { color: "token-function" }],
+  [
+    /^(?:storage\.type\.(?:type|macro)|storage\.modifier\.(?:opaque|declare|extends|rec)|keyword\.other\.forall|keyword\.operator\.expression\.infer|keyword\.control\.as|keyword\.operator\.or)$/,
+    { color: "token-keyword" },
+  ],
+  [/^storage\.modifier\.linear$/, { color: "token-keyword" }],
+  // Values.
+  [/^(?:constant\.numeric|constant\.language)\b/, { color: "token-constant" }],
+  [
+    /^(?:entity\.other\.attribute-name|entity\.name\.function|variable\.other\.property|variable\.language\.builtins|support\.function\.builtin)$/,
+    { color: "token-constant" },
+  ],
+  [/^variable\.parameter$/, { color: "token-parameter" }],
+  [
+    /^(?:keyword\.operator|punctuation|storage\.type\.function\.arrow)\b/,
+    { color: "token-punctuation" },
+  ],
+  [/^keyword\./, { color: "token-keyword" }],
+  [/^variable\./, { color: "foreground" }],
+];
+
+/**
+ * Pick the paint for one token from its scope stack (outermost first).
+ * `declaration` says whether a signature's name declares a binding
+ * (`name :: T;`, painted like the binding) or is the subject of an
+ * ascription (`(expr :: T)`, an ordinary variable); see `isDeclarationName`.
+ */
+export function classify(scopeStack: string[], declaration = true): Paint {
+  const scopes = scopeStack.map((s) => s.replace(/\.tynix$/, ""));
+  const inner = scopes[scopes.length - 1] ?? "";
+  if (
+    inner === "entity.name.function" &&
+    scopes.includes("meta.signature") &&
+    !declaration
+  )
+    return { color: "foreground" };
+  for (let i = scopes.length - 1; i >= 0; i--)
+    for (const [pattern, paint] of scopeRules)
+      if (pattern.test(scopes[i])) return paint;
+  return { color: "foreground" };
+}
+
+// A signature name is a declaration (erased with its line) when nothing but
+// whitespace, `{`, `;` or `let` precedes it on the line; otherwise it is the
+// subject of an ascription such as `(builtins.fromJSON text :: T)`.
+const isDeclarationName = (before: string) =>
+  /(?:^|[{;]|\blet)\s*$/.test(before);
 
 const escapeHtml = (text: string) =>
   text
@@ -144,10 +162,10 @@ const decodeHtml = (html: string) =>
 const preStyle =
   "background-color:var(--octc-syntax-background);color:var(--octc-syntax-foreground)";
 
-function span(text: string, color: TokenVar, fontStyle = 0): string {
-  const styles = [`color:var(--octc-syntax-${color})`];
-  if (fontStyle & 1) styles.push("font-style:italic");
-  if (fontStyle & 2) styles.push("font-weight:600");
+function span(text: string, paint: Paint): string {
+  const styles = [`color:var(--octc-syntax-${paint.color})`];
+  if (paint.italic) styles.push("font-style:italic");
+  if (paint.bold) styles.push("font-weight:600");
   return `<span style="${styles.join(";")}">${escapeHtml(text)}</span>`;
 }
 
@@ -160,30 +178,131 @@ const lineClasses = (inner: string) =>
       (line) => line.match(/^<span class="(line(?:\s[^"]*)?)"/)?.[1] ?? "line",
     );
 
-async function highlightTynix(
+/** Tokenize `code` with one of the grammars and paint each token. */
+export async function highlightLines(
   code: string,
-  classesByLine: string[],
-): Promise<string> {
+  lang: string,
+): Promise<{ text: string; paint: Paint }[][]> {
   const hl = await getHighlighter();
   const { tokens } = hl.codeToTokens(code.replace(/\n$/, ""), {
-    lang: "tynix",
-    theme: "tynix-tokens",
+    lang: grammarFor[lang] ?? "tynix",
+    theme: "scopes",
+    includeExplanation: "scopeName",
   });
-  return tokens
-    .map((line, i) => {
-      const body = line
-        .map((token) =>
-          span(
-            token.content,
-            varFor.get((token.color ?? "").toLowerCase()) ?? "foreground",
-            token.fontStyle ?? 0,
-          ),
+  return tokens.map((line) => {
+    const out: { text: string; paint: Paint }[] = [];
+    let before = "";
+    for (const token of line) {
+      for (const part of (token.explanation ??
+        []) as ThemedTokenExplanation[]) {
+        const scopes = part.scopes.map((s) => s.scopeName);
+        const paint = classify(scopes, isDeclarationName(before));
+        const last = out[out.length - 1];
+        if (
+          last &&
+          last.paint.color === paint.color &&
+          last.paint.italic === paint.italic &&
+          last.paint.bold === paint.bold
         )
-        .join("");
-      return `<span class="${classesByLine[i] ?? "line"}">${body}</span>`;
-    })
-    .join("\n");
+          last.text += part.content;
+        else out.push({ text: part.content, paint });
+        before += part.content;
+      }
+    }
+    return out;
+  });
 }
+
+// Small languages the native engine gets wrong or skips. Each rule is a
+// sticky regex tried in order at the current position.
+type Rule = [RegExp, Paint | ((match: RegExpExecArray) => Paint)];
+const rulesFor: Record<string, Rule[]> = {
+  // docs/grammar.md: `name = alternative | "literal" ( group )* -- comment`
+  ebnf: [
+    [/--.*/y, { color: "token-comment", italic: true }],
+    [/"[^"]*"|'[^']*'/y, { color: "token-string" }],
+    [/<[^>\n]+>/y, { color: "token-string-expression" }],
+    [/(?<=^\s*)[A-Za-z_][A-Za-z0-9_]*(?=\s*=)/my, { color: "token-constant" }],
+    [/[A-Za-z_][A-Za-z0-9_]*/y, { color: "foreground" }],
+    [/\.\.\.|[=|*+?()[\]{}]/y, { color: "token-punctuation" }],
+  ],
+  // The native engine paints keys like values and leaves `{ } [ ] , :`
+  // unstyled; keys read as keys here, as they do in YAML.
+  json: [
+    [/"(?:[^"\\]|\\.)*"(?=\s*:)/y, { color: "token-constant" }],
+    [/"(?:[^"\\]|\\.)*"/y, { color: "token-string" }],
+    [
+      /-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?|\b(?:true|false|null)\b/y,
+      { color: "token-constant" },
+    ],
+    [/[{}[\],:]/y, { color: "token-punctuation" }],
+  ],
+  lua: [
+    [/--.*/y, { color: "token-comment", italic: true }],
+    [/"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'/y, { color: "token-string" }],
+    [
+      /\b(?:and|break|do|else|elseif|end|for|function|goto|if|in|local|not|or|repeat|return|then|until|while)\b/y,
+      { color: "token-keyword" },
+    ],
+    [/\b(?:nil|true|false)\b|\b\d+(?:\.\d+)?\b/y, { color: "token-constant" }],
+    [/[A-Za-z_][A-Za-z0-9_]*(?=\s*=(?!=))/y, { color: "token-constant" }],
+    [/[A-Za-z_][A-Za-z0-9_]*(?=\s*\()/y, { color: "token-function" }],
+    [/[A-Za-z_][A-Za-z0-9_]*/y, { color: "foreground" }],
+    [/[=.,;:(){}[\]+\-*/<>~#]+/y, { color: "token-punctuation" }],
+  ],
+};
+
+/** Tokenize one line with a small rule table (see `rulesFor`). */
+export function ruleLine(
+  line: string,
+  rules: Rule[],
+): { text: string; paint: Paint }[] {
+  const out: { text: string; paint: Paint }[] = [];
+  let i = 0;
+  let plain = "";
+  const flush = () => {
+    if (plain) out.push({ text: plain, paint: { color: "foreground" } });
+    plain = "";
+  };
+  while (i < line.length) {
+    let matched = false;
+    for (const [pattern, paint] of rules) {
+      pattern.lastIndex = i;
+      const m = pattern.exec(line);
+      if (!m || m[0] === "") continue;
+      flush();
+      out.push({
+        text: m[0],
+        paint: typeof paint === "function" ? paint(m) : paint,
+      });
+      i += m[0].length;
+      matched = true;
+      break;
+    }
+    if (!matched) plain += line[i++];
+  }
+  flush();
+  return out;
+}
+
+async function highlight(
+  code: string,
+  lang: string,
+  classesByLine: string[],
+): Promise<string> {
+  return paintLines(await highlightLines(code, lang), classesByLine);
+}
+
+const paintLines = (
+  lines: { text: string; paint: Paint }[][],
+  classesByLine: string[],
+) =>
+  lines
+    .map(
+      (line, i) =>
+        `<span class="${classesByLine[i] ?? "line"}">${line.map((t) => span(t.text, t.paint)).join("")}</span>`,
+    )
+    .join("\n");
 
 const plainLines = (code: string, classesByLine: string[]) =>
   code
@@ -191,7 +310,7 @@ const plainLines = (code: string, classesByLine: string[]) =>
     .split("\n")
     .map(
       (line, i) =>
-        `<span class="${classesByLine[i] ?? "line"}">${line ? span(line, "foreground") : ""}</span>`,
+        `<span class="${classesByLine[i] ?? "line"}">${line ? span(line, { color: "foreground" }) : ""}</span>`,
     )
     .join("\n");
 
@@ -201,6 +320,7 @@ const classes = (attrs: string) =>
   (attr(attrs, "class") ?? "").split(/\s+/).filter(Boolean);
 const langLabels: Record<string, string> = {
   "d.tynix": "tynix",
+  "tynix-type": "tynix",
   text: "",
   plaintext: "",
   sh: "shell",
@@ -238,14 +358,29 @@ export async function processCodeBlocks(html: string): Promise<string> {
           (c) => c !== "ox-code-block--with-title",
         );
         let body = inner;
-        if (!preClasses.includes("ox-highlight")) {
+        // Re-highlight our own languages even when the native engine already
+        // did (it knows Nix), so Nix and tynix share one set of rules.
+        if (
+          lang in grammarFor ||
+          lang in rulesFor ||
+          !preClasses.includes("ox-highlight")
+        ) {
           const code = decodeHtml(inner);
           const perLine = lineClasses(inner);
           body =
-            lang === "tynix" || lang === "d.tynix"
-              ? await highlightTynix(code, perLine)
-              : plainLines(code, perLine);
-          preClasses.unshift("ox-highlight", "css-variables");
+            lang in grammarFor
+              ? await highlight(code, lang, perLine)
+              : lang in rulesFor
+                ? paintLines(
+                    code
+                      .replace(/\n$/, "")
+                      .split("\n")
+                      .map((line) => ruleLine(line, rulesFor[lang])),
+                    perLine,
+                  )
+                : plainLines(code, perLine);
+          if (!preClasses.includes("ox-highlight"))
+            preClasses.unshift("ox-highlight", "css-variables");
         }
         // The native engine leaves an empty line for the fence's final newline.
         body = body.replace(/\n?<span class="line"><\/span>\s*$/, "");
