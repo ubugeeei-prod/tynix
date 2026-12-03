@@ -37,7 +37,7 @@ This writes a `tynix.config.tynix` plus starter files. Point `sourceDir`/`entrie
 at the directories where your typed `.tynix` files will live, and set
 `declarationDir` to where you'll keep ambient `.d.tynix` declarations.
 
-## Type your first existing module — don't rewrite it
+## Type an existing module without rewriting it
 
 Keep the runtime implementation in `.nix`. Describe its public API in a
 `.d.tynix` (or an inline `declare`) and consume it from typed `.tynix`:
@@ -134,7 +134,7 @@ expression language, and unannotated code is checked gradually (injected
 dependencies stay `dynamic`). Whether converting is worth it is a separate
 question. Modules whose value comes from the `config` fixpoint, such as NixOS
 modules, are typed as ordinary functions today, so ambient typing (see
-[Type your first existing module](#type-your-first-existing-module-don-t-rewrite-it)
+[Type an existing module without rewriting it](#type-an-existing-module-without-rewriting-it)
 and [Type the flake surface](#type-the-flake-surface)) is often the better
 trade for them until `config`-aware typing lands (see the
 [roadmap](./roadmap.md)).
