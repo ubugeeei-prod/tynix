@@ -1,9 +1,9 @@
 ---
-title: "7. Generics and higher-kinded types"
+title: "Generics and higher-kinded types"
 description: Write polymorphic functions with forall, parameterize type aliases, and describe higher-kinded APIs that the kind checker validates.
 ---
 
-# 7. Generics and higher-kinded types
+# Generics and higher-kinded types
 
 Nix code is full of helpers that work for any element type: `map`, `filter`,
 `foldl'`. tynix expresses them with **parametric polymorphism**, and goes one
@@ -11,7 +11,8 @@ level further with **higher-kinded types**, where the thing you abstract over
 is itself a type constructor such as `List`.
 
 This step continues in the `tynix-tour` workspace. `builtins.head` below is
-typed by the built-in prelude from step 6 (`forall a. List a -> a`).
+typed by the built-in prelude from
+[Typing existing .nix](./declarations.md) (`forall a. List a -> a`).
 
 ## Generic functions and aliases
 
@@ -209,6 +210,6 @@ in x
 
 <div class="tx-pager">
 
-[← 6. Typing existing .nix](./declarations.md) [8. Conditional types →](./conditional-types.md)
+[← Typing existing .nix](./declarations.md) [Conditional types →](./conditional-types.md)
 
 </div>

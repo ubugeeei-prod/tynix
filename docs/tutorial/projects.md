@@ -1,9 +1,9 @@
 ---
-title: "11. Projects"
+title: "Projects"
 description: Turn a directory into a tynix project with tynix init, configure it with tynix.config.tynix, and check, build and emit it as a whole.
 ---
 
-# 11. Projects
+# Projects
 
 So far you have checked files one at a time. A **project** tells tynix which
 files belong together and where generated output goes, so one command can check
@@ -39,14 +39,14 @@ to overwrite an existing `tynix.config.tynix`.
 
 > [!WARNING]
 > A workspace `declare "builtins"` block *replaces* the built-in prelude that
-> types every Nix builtin (step 6). The scaffolded starter only lists a few
+> types every Nix builtin (see [Typing existing .nix](./declarations.md)). The scaffolded starter only lists a few
 > members, so delete `types/builtins.d.tynix` unless you deliberately want to
 > restrict `builtins`. Set `builtins = false;` in the config to stop
 > `tynix scaffold` from recreating it.
 
 `tynix init` can also set up an editor in the same step:
 `tynix init hello-tynix --editor vscode` runs `tynix ide install vscode` for the
-new project (step 10).
+new project (see [Editor setup](./editor.md)).
 
 ## `tynix.config.tynix`
 
@@ -185,6 +185,6 @@ step.
 
 <div class="tx-pager">
 
-[← 10. Editor setup](./editor.md) [12. CI integration →](./ci.md)
+[← Editor setup](./editor.md) [CI integration →](./ci.md)
 
 </div>

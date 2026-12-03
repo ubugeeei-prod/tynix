@@ -1,9 +1,9 @@
 ---
-title: "16. Macros"
+title: "Macros"
 description: Write hygienic, declarative macros whose templates are type-checked once and whose expansions are plain Nix.
 ---
 
-# 16. Macros
+# Macros
 
 Some repetition is not about values but about **syntax**: an attribute set
 whose names mirror its values, a family of options that differ by one word.
@@ -169,6 +169,6 @@ produce an ill-typed program.
 
 <div class="tx-pager">
 
-[← 15. Dependent and opaque types](./dependent-types.md) [Tutorial overview](./index.md)
+[← Dependent and opaque types](./dependent-types.md) [Tutorial overview →](./index.md)
 
 </div>

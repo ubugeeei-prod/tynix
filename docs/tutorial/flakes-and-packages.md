@@ -1,9 +1,9 @@
 ---
-title: "9. Typing a flake and a package.nix"
+title: "Typing a flake and a package.nix"
 description: Apply tynix to the two most common Nix files, a callPackage-style package and a flake, with small hand-written nixpkgs types.
 ---
 
-# 9. Typing a flake and a package.nix
+# Typing a flake and a package.nix
 
 Time to type real Nix shapes. You will describe the slice of nixpkgs that you
 use, write a `callPackage`-style package in tynix, and author a flake whose
@@ -240,6 +240,6 @@ The declaration's target path is relative to the `.d.tynix` file, hence
 
 <div class="tx-pager">
 
-[← 8. Conditional types](./conditional-types.md) [10. Editor setup →](./editor.md)
+[← Conditional types](./conditional-types.md) [Editor setup →](./editor.md)
 
 </div>

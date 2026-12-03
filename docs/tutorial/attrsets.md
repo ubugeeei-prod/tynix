@@ -1,9 +1,9 @@
 ---
-title: "4. Attribute sets and structural typing"
+title: "Attribute sets and structural typing"
 description: Type Nix attribute sets as structural records, with width subtyping, field errors, updates, unions and dynamic keys.
 ---
 
-# 4. Attribute sets and structural typing
+# Attribute sets and structural typing
 
 Attribute sets are the backbone of Nix, and tynix types them **structurally**: a
 record type lists the fields it needs, and any attribute set that has at least
@@ -196,8 +196,8 @@ mk :: forall t0 t1. {
   `` 3:7: [TC0009] missing field `pname` required by { pname :: ?4; version? :: String; } ``.
 
 Pattern fields can carry an annotation, which is erased like every other type:
-`{ pname :: String, version ? "0.1.0" }:`. Step 9 uses this to type a
-`callPackage`-style package.
+`{ pname :: String, version ? "0.1.0" }:`. [Typing a flake and a package.nix](./flakes-and-packages.md)
+uses this to type a `callPackage`-style package.
 
 ## `rec`, `inherit` and `with`
 
@@ -268,7 +268,7 @@ src :: Source
 `src.rev` would be rejected with `` [TC0009] missing field `rev` on Source ``
 because the `path` variant has no `rev`. The checker does not narrow unions by
 inspecting `kind` in an `if`. When you have established the variant yourself,
-say so with a cast (step 5).
+say so with a cast (see [Gradual typing](./gradual.md)).
 
 ## Dynamic keys
 
@@ -347,6 +347,6 @@ open for the rest: `{ a = 1; ${k} = 2; }` is `{ a :: 1; ... }`.
 
 <div class="tx-pager">
 
-[← 3. Annotations and inference](./annotations.md) [5. Gradual typing →](./gradual.md)
+[← Annotations and inference](./annotations.md) [Gradual typing →](./gradual.md)
 
 </div>

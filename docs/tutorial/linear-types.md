@@ -1,9 +1,9 @@
 ---
-title: "14. Linearity and captures"
+title: "Linearity and captures"
 description: Require a value to be consumed exactly once with linear arrows, and control which capabilities a closure may capture.
 ---
 
-# 14. Linearity and captures
+# Linearity and captures
 
 Some values should be used exactly once: a one-shot token, a builder state
 that must be passed on, a handle that must not be duplicated. tynix checks this
@@ -123,6 +123,6 @@ restrict captures.
 
 <div class="tx-pager">
 
-[← 13. Effects](./effects.md) [15. Dependent and opaque types →](./dependent-types.md)
+[← Effects](./effects.md) [Dependent and opaque types →](./dependent-types.md)
 
 </div>

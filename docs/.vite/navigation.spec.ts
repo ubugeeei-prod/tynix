@@ -55,3 +55,21 @@ test("keeps chapter overview links pointing to their parent after SSG relocation
   assert.ok(output.includes('href="../next/index.html">Next'));
   assert.equal(processNavigation(output), output);
 });
+
+test("turns pager arrows into labelled previous and next links", () => {
+  const input =
+    '<div class="tx-pager"><p><a href="./index.html">← Tutorial overview</a> <a href="../first-file/index.html">Your first file →</a></p></div>';
+  const output = processNavigation(input);
+  assert.ok(
+    output.includes(
+      '<a class="tx-pager__prev" href="../index.html"><span class="tx-pager__label">Previous</span>Tutorial overview</a>',
+    ),
+  );
+  assert.ok(
+    output.includes(
+      '<a class="tx-pager__next" href="../first-file/index.html"><span class="tx-pager__label">Next</span>Your first file</a>',
+    ),
+  );
+  assert.ok(!/[←→]/u.test(output));
+  assert.equal(processNavigation(output), output);
+});

@@ -1,9 +1,9 @@
 ---
-title: "3. Annotations and inference"
+title: "Annotations and inference"
 description: Learn where tynix needs annotations, what it infers on its own, and how literal types, numbers, functions and polymorphism behave.
 ---
 
-# 3. Annotations and inference
+# Annotations and inference
 
 tynix infers most types. Annotations are how you state intent, and the checker
 holds the code to it. This step shows the three places annotations go and what
@@ -58,12 +58,13 @@ port :: Int
 2. **Lambda parameters** (`(x :: Int): ...`) annotate one binder. The
    parentheses are required.
 3. **Casts** (`expr as Type`) assert a type at an expression. They are the
-   subject of [step 5](./gradual.md).
+   subject of [Gradual typing](./gradual.md).
 
 `toString` is one of the builtins that Nix puts in scope without the
 `builtins.` prefix. tynix ships typed declarations for all of them, and for
 every `builtins.*` member, so `toString n` is checked like any other call
-(`toString :: unknown -> String`). Step 6 explains where those types come from.
+(`toString :: unknown -> String`). [Typing existing .nix](./declarations.md) explains where
+those types come from.
 
 ## Literal types and widening
 
@@ -246,6 +247,6 @@ returning exactly what they passed in.
 
 <div class="tx-pager">
 
-[← 2. Your first file](./first-file.md) [4. Attribute sets →](./attrsets.md)
+[← Your first file](./first-file.md) [Attribute sets →](./attrsets.md)
 
 </div>

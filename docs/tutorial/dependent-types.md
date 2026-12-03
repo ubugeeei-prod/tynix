@@ -1,9 +1,9 @@
 ---
-title: "15. Dependent and opaque types"
+title: "Dependent and opaque types"
 description: Let a result type depend on an argument's value, keep look-alike strings apart with opaque and phantom types, and annotate kinds.
 ---
 
-# 15. Dependent and opaque types
+# Dependent and opaque types
 
 Two more tools for making types say more: **dependent arrows**, whose result
 type mentions the argument's value, and **opaque types**, which make two
@@ -117,6 +117,6 @@ in grid
 
 <div class="tx-pager">
 
-[← 14. Linearity and captures](./linear-types.md) [16. Macros →](./macros.md)
+[← Linearity and captures](./linear-types.md) [Macros →](./macros.md)
 
 </div>

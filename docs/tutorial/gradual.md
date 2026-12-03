@@ -1,9 +1,9 @@
 ---
-title: "5. Gradual typing"
+title: "Gradual typing"
 description: Use dynamic, unknown and any at the edges of typed code, assert types with as, and manage expected failures with directives.
 ---
 
-# 5. Gradual typing
+# Gradual typing
 
 Real Nix code imports untyped modules, parses JSON and calls functions nobody
 has described yet. tynix does not make you type all of that before you can type
@@ -38,8 +38,9 @@ port :: Int
 `dynamic` is *consistent* with every type: you can pass it where an `Int` is
 expected, select fields from it, and call it. That is what lets typed code sit
 next to untyped code. The price is that nothing about `config.port` was
-actually checked. `dynamic` is a marker of where the types stop, and step 6
-shows how to replace it with a declaration.
+actually checked. `dynamic` is a marker of where the types stop, and
+[Typing existing .nix](./declarations.md) shows how to replace it with a
+declaration.
 
 Note that `tynix check` does not even need `config.nix` to exist: without a
 declaration it never reads the file.
@@ -180,6 +181,6 @@ parse error (`TP0001`).
 
 <div class="tx-pager">
 
-[← 4. Attribute sets](./attrsets.md) [6. Typing existing .nix →](./declarations.md)
+[← Attribute sets](./attrsets.md) [Typing existing .nix →](./declarations.md)
 
 </div>
