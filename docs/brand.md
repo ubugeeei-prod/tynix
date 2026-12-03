@@ -126,20 +126,20 @@ Rules:
 
 ## Color
 
-The interface has one accent and one signal. **Glacier** carries links,
-buttons, focus and the current page. **Annotation Amber** has one job: it marks
-type-only syntax, everything the compiler erases. Everything else is cool
-neutral glass: tiles on plain white paper in light mode, over faint fields of
-light in dark mode. The mark keeps its own Nix blues and
-Haskell purples; they belong to the logo files, not to the interface.
+tynix's colour is **Annotation Amber**, the colour of everything tynix adds to
+Nix and the compiler erases. It is the only hue in the interface: type
+annotations in code, the primary button, link underlines and text selection.
+Everything else is ink and paper. Buttons, links and the current page are ink
+on paper in light mode and paper on ink in dark mode, on neutral glass tiles.
+Do not add a blue interface accent: blue is Nix's colour, not tynix's. The
+mark keeps its own Nix blues and Haskell purples; they belong to the logo
+files, not to the interface.
 
-### Accent and signal
+### Signal and status
 
 <div class="tx-swatches">
-<div class="tx-swatch"><i style="background:#2457C5"></i><b>Glacier</b><code>#2457C5</code></div>
-<div class="tx-swatch"><i style="background:#183F99"></i><b>Glacier Deep</b><code>#183F99</code></div>
-<div class="tx-swatch"><i style="background:#8FB2FF"></i><b>Glacier Light</b><code>#8FB2FF</code></div>
 <div class="tx-swatch"><i style="background:#F2B441"></i><b>Annotation Amber</b><code>#F2B441</code></div>
+<div class="tx-swatch"><i style="background:#E3A12A"></i><b>Amber Hover</b><code>#E3A12A</code></div>
 <div class="tx-swatch"><i style="background:#8A5A00"></i><b>Amber 700</b><code>#8A5A00</code></div>
 <div class="tx-swatch"><i style="background:#276B54"></i><b>Sage (tip)</b><code>#276B54</code></div>
 <div class="tx-swatch"><i style="background:#B0432C"></i><b>Ember (important)</b><code>#B0432C</code></div>
@@ -163,8 +163,8 @@ Haskell purples; they belong to the logo files, not to the interface.
 
 | Token | Light | Dark |
 | --- | --- | --- |
-| `primary` | Glacier `#2457C5` | Glacier Light `#8FB2FF` |
-| `primaryHover` | Glacier Deep `#183F99` | `#B8CDFF` |
+| `primary` | text `#0F1218` | text `#E7E9EE` |
+| `primaryHover` | Ink 700 `#262C38` | Paper `#FFFFFF` |
 | `background` | Paper `#FFFFFF` | Ink 950 `#0B0D11` |
 | `backgroundAlt` | Mist `#F5F6F8` | Ink 850 `#141820` |
 | `text` | `#0F1218` | `#E7E9EE` |
@@ -177,7 +177,7 @@ Haskell purples; they belong to the logo files, not to the interface.
 Surfaces are tiles. In light mode the page is plain white Paper with no tint
 or gradient; tiles are white with a hairline edge and a soft shadow, and the
 header frosts the content that scrolls under it. In dark mode the page is Ink
-950 under three faint, desaturated fields of light (steel, sand and sage) that
+950 under three faint, desaturated fields of light (two grey, one sand) that
 the dark glass refracts; the fields never form a visible shape.
 
 | Token | Light | Dark | Use |
@@ -204,12 +204,10 @@ Light values are measured on Paper, dark values on glass over Ink 950 (about
 | --- | --- |
 | text `#0F1218` on Paper | 18.75:1 |
 | Slate 600 on Paper | 6.82:1 |
-| Glacier on Paper (links) | 6.47:1 |
-| white on Glacier (buttons) | 6.47:1 |
+| Ink 950 on Annotation Amber (primary button) | 10.54:1 |
 | Amber 700 on Paper | 5.93:1 |
 | `#E7E9EE` on dark glass | 14.91:1 |
 | Slate 300 on dark glass | 7.68:1 |
-| Glacier Light on dark glass (dark-mode links) | 8.61:1 |
 | Annotation Amber on Ink 900 (code) | 10.24:1 |
 | comment `#7A8292` on Ink 900 (code) | 4.89:1 |
 
@@ -285,7 +283,7 @@ language server instead.
 - Text and color carry meaning; icons and illustrations do not. Keep vector
   art to the mark and to diagrams that explain something, and keep diagram
   boxes as flat filled tiles without outlines.
-- Diagrams use raised glass for plain stages, Glacier for "process", Amber for
+- Diagrams use raised glass for plain stages, ink for "process", Amber for
   "type-level" and Sage for "output".
 - Reserve the mark for identity and the syntax palette for code. Prefer real
   code and real diagnostics over illustrations.

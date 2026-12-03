@@ -6,13 +6,12 @@
 // brand.md in the same commit.
 
 export const palette = {
-  // Glacier: the one interface accent. Links, buttons, focus, current page.
-  glacier: "#2457C5",
-  glacierDeep: "#183F99",
-  glacierLight: "#8FB2FF",
-  glacierPale: "#B8CDFF",
-  // Annotation Amber: everything that is erased at build time.
+  // The interface has no hue of its own: buttons, links and the current
+  // page are ink on paper (paper on ink in dark mode). Amber is the only
+  // colour, and it marks what tynix adds: annotations, link underlines,
+  // selection.
   amber: "#F2B441",
+  amberHover: "#E3A12A",
   amber700: "#8A5A00",
   // Status hues for callouts only.
   sage: "#276B54",
@@ -39,9 +38,9 @@ export const palette = {
 // have something to refract. Light mode is plain paper.
 const ambient = {
   dark: [
-    "rgba(64, 98, 170, 0.26)",
-    "rgba(150, 110, 60, 0.14)",
-    "rgba(50, 120, 100, 0.16)",
+    "rgba(120, 128, 145, 0.14)",
+    "rgba(242, 180, 65, 0.08)",
+    "rgba(120, 128, 145, 0.1)",
   ],
 };
 
@@ -73,8 +72,8 @@ export const codeTokens = {
 
 export const themeColors = {
   light: {
-    primary: palette.glacier,
-    primaryHover: palette.glacierDeep,
+    primary: palette.text,
+    primaryHover: palette.ink700,
     background: palette.paper,
     backgroundAlt: palette.mist,
     text: palette.text,
@@ -84,8 +83,8 @@ export const themeColors = {
     codeText: codeTokens["syntax-foreground"],
   },
   dark: {
-    primary: palette.glacierLight,
-    primaryHover: palette.glacierPale,
+    primary: palette.textDark,
+    primaryHover: palette.paper,
     background: palette.ink950,
     backgroundAlt: palette.ink850,
     text: palette.textDark,
@@ -228,7 +227,7 @@ export const themeCss = css`
     background: var(--tx-ambient);
   }
   ::selection {
-    background: color-mix(in srgb, var(--octc-color-primary) 22%, transparent);
+    background: color-mix(in srgb, var(--tx-amber) 38%, transparent);
   }
   :focus-visible {
     outline: 2px solid var(--octc-color-primary);
@@ -340,12 +339,8 @@ export const themeCss = css`
   }
   .nav-link.active,
   .nav-link.active:hover {
-    background: color-mix(
-      in srgb,
-      var(--octc-color-primary) 10%,
-      transparent
-    ) !important;
-    color: var(--octc-color-primary) !important;
+    background: var(--tx-well-hover) !important;
+    color: var(--octc-color-text) !important;
     font-weight: 600;
   }
   @media (any-hover: hover) and (any-pointer: fine) {
@@ -421,15 +416,12 @@ export const themeCss = css`
     color: var(--octc-color-text-muted);
   }
   .content a {
-    color: var(--octc-color-primary);
+    color: var(--octc-color-text);
     text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.2em;
-    text-decoration-color: color-mix(
-      in srgb,
-      var(--octc-color-primary) 30%,
-      transparent
-    );
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.22em;
+    text-decoration-color: var(--tx-amber);
+    transition: text-decoration-color 140ms ease;
   }
   .content a:hover {
     text-decoration-color: currentColor;
@@ -1156,13 +1148,16 @@ export const themeCss = css`
   .content .tx-button:hover {
     background: var(--tx-well-hover);
   }
+  /* The one filled button is Amber: the project colour, ink text in both
+     schemes. */
   .content .tx-button--primary {
-    background: var(--octc-color-primary);
-    color: var(--octc-color-on-primary);
+    background: var(--tx-amber);
+    color: ${palette.ink950};
+    font-weight: 600;
   }
   .content .tx-button--primary:hover {
-    background: var(--octc-color-primary-hover);
-    color: var(--octc-color-on-primary);
+    background: ${palette.amberHover};
+    color: ${palette.ink950};
   }
 
   .tx-install {
