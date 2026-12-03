@@ -85,7 +85,7 @@ The mark brings together the two languages tynix sits between:
   logo, and the arms alternate Nix blues with Haskell purples.
 - **tynix**: the ring holds `::`, the type annotation tynix shares with Haskell,
   drawn as two slanted bars in Annotation Amber, the color the docs use for
-  erased type syntax.
+  type names.
 
 The geometry lives in `scripts/generate-brand.ts`; edit it there and run
 `vp run generate:brand` to regenerate every SVG and PNG below.
@@ -231,22 +231,24 @@ so `->` and `::` read exactly as typed. The wordmark is custom drawn.
 ## Code theme: tynix ink
 
 Code blocks are always Ink 900 so the semantic colors work the same in both
-site themes. The theme, `tynix ink`, follows one idea: **amber is for anything
-the compiler erases.** Every other hue is cool and quiet so that the amber is
-the only thing that stands out.
+site themes. In `tynix ink`, **type names are amber**. The rest of the type
+layer is colored by role, as value code is: `type`, `forall` and `as` are
+keywords, type variables are parameters, field names are attributes, and
+`::`, `->` and `|` are punctuation. A signature reads as an annotation on the
+binding it names, not as a block of one color.
 
 | Token | Color |
 | --- | --- |
-| everything erased: signatures (name included), `type` and `declare` statements, casts, typed binders' types, macros | Annotation Amber `#F2B441` |
-| punctuation inside erased syntax: `;`, braces, parentheses | `#A8874F` |
+| type names: `String`, `List`, `User`, effects such as `Trace` | Annotation Amber `#F2B441` |
 | gradual types: `dynamic`, `unknown`, `any` | Annotation Amber, italic |
-| keywords: `let`, `in`, `if`, `with`, `rec`, `inherit`, `import` | `#8CB2FF` |
-| strings and paths | `#A6D6B8` |
-| attribute names (bound and selected), builtins, numbers, `true`, `false`, `null` | `#7FD0DC` |
+| type variables: `a` in `forall a. a -> a`, capture sets | `#D9B7C9`, italic |
+| keywords: `let`, `in`, `if`, `with`, `rec`, `inherit`, `import`, `type`, `declare`, `forall`, `extends`, `infer`, `as` | `#8CB2FF` |
+| strings, paths and literal string types | `#A6D6B8` |
+| attribute and field names (bound, selected, declared), builtins, numbers, `true`, `false`, `null` | `#7FD0DC` |
 | lambda parameters and formals | `#D9B7C9` |
 | comments | `#7A8292`, italic |
 | `# @tynix-ignore` / `# @tynix-expected` | `#E4E7ED`, semibold |
-| operators and punctuation | `#7F8798` |
+| operators and punctuation, including `::`, `->`, `\|` | `#7F8798` |
 | plain text | `#D5D9E1` |
 
 The colors are Ox Content theme tokens (`--octc-syntax-*`), so blocks the

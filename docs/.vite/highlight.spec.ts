@@ -16,17 +16,22 @@ async function paintOf(code: string, text: string, lang = "tynix", nth = 0) {
   return tokens[nth].paint.color;
 }
 
-test("everything the compiler erases is painted as an annotation", async () => {
-  const src = `type User = { name :: String; };
+test("type syntax is coloured by role, with type names in amber", async () => {
+  const src = `type User a = { name :: String; tag :: a; };
 let
-  greet :: User -> String;
-  greet = (user :: User): user.name;
+  greet :: forall a. User a -> String;
+  greet = (user :: User Int): user.name;
 in greet { name = "Ada"; }`;
-  assert.equal(await paintOf(src, "type"), "token-annotation");
+  assert.equal(await paintOf(src, "type"), "token-keyword");
   assert.equal(await paintOf(src, "User"), "token-annotation");
-  // The signature line disappears, its name included.
-  assert.equal(await paintOf(src, "greet"), "token-annotation");
-  // The binding stays: its name is an attribute, the binder a parameter.
+  assert.equal(await paintOf(src, "String"), "token-annotation");
+  assert.equal(await paintOf(src, "a"), "token-parameter");
+  assert.equal(await paintOf(src, "name"), "token-constant");
+  assert.equal(await paintOf(src, "::"), "token-punctuation");
+  assert.equal(await paintOf(src, "forall"), "token-keyword");
+  assert.equal(await paintOf(src, "->"), "token-punctuation");
+  // A signature names the binding it declares: both read alike.
+  assert.equal(await paintOf(src, "greet"), "token-constant");
   assert.equal(await paintOf(src, "greet", "tynix", 1), "token-constant");
   assert.equal(await paintOf(src, "user"), "token-parameter");
   assert.equal(await paintOf(src, "let"), "token-keyword");
@@ -45,15 +50,21 @@ test("typed lambda formals keep the body as ordinary code", async () => {
 test("the subject of an ascription stays a value", async () => {
   const src = "(builtins.fromJSON text :: { port :: Int; })";
   assert.equal(await paintOf(src, "text"), "foreground");
-  assert.equal(await paintOf(src, "port"), "token-annotation");
+  assert.equal(await paintOf(src, "Int"), "token-annotation");
 });
 
 test("tynix-type blocks start in the type context", async () => {
-  for (const word of ["forall", "a", "Int", "Vec", "3"])
-    assert.equal(
-      await paintOf("forall a. a -> Vec 3 Int", word, "tynix-type"),
-      "token-annotation",
-    );
+  const src = 'forall a. a -> Vec 3 Int | "x"';
+  const paints = {
+    forall: "token-keyword",
+    a: "token-parameter",
+    Vec: "token-annotation",
+    Int: "token-annotation",
+    "3": "token-constant",
+    '"x"': "token-string",
+  };
+  for (const [word, color] of Object.entries(paints))
+    assert.equal(await paintOf(src, word, "tynix-type"), color, word);
   assert.equal(
     await paintOf("Get { a :: Int; } # Int", "#", "tynix-type"),
     "token-comment",
@@ -70,7 +81,7 @@ test("Nix uses the same rules as tynix", async () => {
 
 test("macro calls expand away but their arguments stay code", async () => {
   const src = 'enum!(red, "x")';
-  assert.equal(await paintOf(src, "enum!"), "token-annotation");
+  assert.equal(await paintOf(src, "enum"), "token-function");
   assert.equal(await paintOf(src, '"x"'), "token-string");
 });
 
@@ -94,7 +105,7 @@ test("every block is framed and fully highlighted", async () => {
   assert.ok(html.includes('data-lang="json"'), html);
   assert.ok(html.includes('<span class="tx-code__lang">tynix</span>'), html);
   assert.ok(
-    html.includes('color:var(--octc-syntax-token-annotation)">Int -&gt; Int'),
+    html.includes('color:var(--octc-syntax-token-annotation)">Int</span>'),
     html,
   );
 });

@@ -11,9 +11,9 @@
 //    (tynix is a superset), so a `.tynix` block and the `.nix` it compiles to
 //    are painted by the same rules. `tynix-type` blocks hold bare types such
 //    as `Int -> Int` and start in the grammar's type context.
-// 2. Maps scopes to the `--octc-syntax-*` tokens in `classify` below. Every
-//    piece of syntax the compiler erases (annotations, signatures, aliases,
-//    declarations, casts, macros) is painted Annotation Amber.
+// 2. Maps scopes to the `--octc-syntax-*` tokens in `scopeRules` below. Type
+//    names are Annotation Amber; the rest of the type syntax is coloured like
+//    value code (keywords, parameters, punctuation).
 // 3. Renders any other block the native engine declined (for example `ebnf`)
 //    as plain foreground text so it still sits on the themed surface.
 // 4. Wraps every block in a `.tx-code` frame with a filename/language bar and
@@ -39,8 +39,7 @@ export type TokenVar =
   | "token-function"
   | "token-parameter"
   | "token-punctuation"
-  | "token-annotation"
-  | "token-annotation-punctuation";
+  | "token-annotation";
 export type Paint = { color: TokenVar; italic?: boolean; bold?: boolean };
 
 // The same repository, entered at its `type` rule: for blocks that show a
@@ -70,104 +69,72 @@ function getHighlighter(): Promise<HighlighterCore> {
   return highlighter;
 }
 
-// Contexts the compiler erases as a whole. Scope names are compared without
-// the `.tynix` suffix.
-const erasedContext =
-  /^(?:meta\.(?:type-alias|declare|macro|signature|cast|type\.annotation|type\.(?:record|field|list|paren)|parameter\.typed)|source\.tynix-type)$/;
+// Scope (without its `.tynix` suffix) to paint, tried from the innermost
+// scope outwards. Type-level syntax gets the same structure as value code:
+// type names are amber, type-level keywords are keywords, type variables
+// are parameters, and `::`, `->`, `|` are punctuation.
+const scopeRules: [RegExp, Paint][] = [
+  [/^keyword\.control\.directive$/, { color: "token-function", bold: true }],
+  [
+    /^(?:comment|punctuation\.definition\.comment)\b/,
+    { color: "token-comment", italic: true },
+  ],
+  [/^meta\.embedded\.interpolation$/, { color: "foreground" }],
+  [/^punctuation\.section\.embedded/, { color: "token-punctuation" }],
+  [/^constant\.character\.escape/, { color: "token-string-expression" }],
+  [/^(?:string|punctuation\.definition\.string)\b/, { color: "token-string" }],
+  // Types.
+  [
+    /^support\.type\.primitive\.gradual$/,
+    { color: "token-annotation", italic: true },
+  ],
+  [
+    /^(?:entity\.name\.type(?:\.alias)?|support\.type\.(?:primitive|builtin|effect|kind|fragment))$/,
+    { color: "token-annotation" },
+  ],
+  [
+    /^(?:entity\.name\.type\.parameter|variable\.other\.capture|variable\.other\.metavariable)$/,
+    { color: "token-parameter", italic: true },
+  ],
+  [/^entity\.name\.function\.macro$/, { color: "token-function" }],
+  [
+    /^(?:storage\.type\.(?:type|macro)|storage\.modifier\.(?:opaque|declare|extends|rec)|keyword\.other\.forall|keyword\.operator\.expression\.infer|keyword\.control\.as|keyword\.operator\.or)$/,
+    { color: "token-keyword" },
+  ],
+  [/^storage\.modifier\.linear$/, { color: "token-keyword" }],
+  // Values.
+  [/^(?:constant\.numeric|constant\.language)\b/, { color: "token-constant" }],
+  [
+    /^(?:entity\.other\.attribute-name|entity\.name\.function|variable\.other\.property|variable\.language\.builtins|support\.function\.builtin)$/,
+    { color: "token-constant" },
+  ],
+  [/^variable\.parameter$/, { color: "token-parameter" }],
+  [
+    /^(?:keyword\.operator|punctuation|storage\.type\.function\.arrow)\b/,
+    { color: "token-punctuation" },
+  ],
+  [/^keyword\./, { color: "token-keyword" }],
+  [/^variable\./, { color: "foreground" }],
+];
 
 /**
  * Pick the paint for one token from its scope stack (outermost first).
- * `erasedName` says whether a signature's name is a declaration that
- * disappears (`name :: T;`) or the subject of an ascription that stays
- * (`(expr :: T)`); see `isDeclarationName`.
+ * `declaration` says whether a signature's name declares a binding
+ * (`name :: T;`, painted like the binding) or is the subject of an
+ * ascription (`(expr :: T)`, an ordinary variable); see `isDeclarationName`.
  */
-export function classify(scopeStack: string[], erasedName = true): Paint {
-  // A `tynix-type` block is a type from its first character.
-  const scopes = scopeStack.map((s) =>
-    s === "source.tynix-type" ? s : s.replace(/\.tynix$/, ""),
-  );
+export function classify(scopeStack: string[], declaration = true): Paint {
+  const scopes = scopeStack.map((s) => s.replace(/\.tynix$/, ""));
   const inner = scopes[scopes.length - 1] ?? "";
-
-  if (inner === "keyword.control.directive")
-    return { color: "token-function", bold: true };
-  if (scopes.some((s) => s.startsWith("comment.")))
-    return { color: "token-comment", italic: true };
-
-  // Macro calls expand away; their arguments stay ordinary code.
   if (
-    inner === "entity.name.function.macro" ||
-    inner === "punctuation.definition.macro"
+    inner === "entity.name.function" &&
+    scopes.includes("meta.signature") &&
+    !declaration
   )
-    return { color: "token-annotation" };
-
-  const erasedAt = scopes.findIndex((s) => erasedContext.test(s));
-  if (erasedAt >= 0) {
-    const context = scopes[erasedAt];
-    const nested = scopes.slice(erasedAt + 1);
-    const typeNested = nested.some((s) => erasedContext.test(s));
-    // `(x :: T)` and `{ x :: T, y ? d }`: the binder itself stays.
-    if (context === "meta.parameter.typed" && !typeNested) {
-      if (inner === "variable.parameter") return { color: "token-parameter" };
-      if (inner === "keyword.operator.default")
-        return { color: "token-punctuation" };
-    }
-    if (
-      context === "meta.signature" &&
-      !typeNested &&
-      inner === "entity.name.function" &&
-      !erasedName
-    )
-      return { color: "foreground" };
-    if (inner === "support.type.primitive.gradual")
-      return { color: "token-annotation", italic: true };
-    // Literal types keep their quotes in the type colour.
-    if (nested.some((s) => s.startsWith("string.")))
-      return { color: "token-annotation" };
-    if (
-      inner.startsWith("punctuation.") ||
-      inner === "keyword.operator.assignment"
-    )
-      return { color: "token-annotation-punctuation" };
-    return { color: "token-annotation" };
-  }
-
-  // Value code: walk from the innermost scope outwards; the first scope with
-  // a rule decides.
-  for (let i = scopes.length - 1; i >= 0; i--) {
-    const scope = scopes[i];
-    if (scope === "meta.embedded.interpolation") return { color: "foreground" };
-    if (scope.startsWith("punctuation.section.embedded"))
-      return { color: "token-punctuation" };
-    if (scope.startsWith("punctuation.definition.string"))
-      return { color: "token-string" };
-    if (scope.startsWith("constant.character.escape"))
-      return { color: "token-string-expression" };
-    if (scope.startsWith("string.")) return { color: "token-string" };
-    if (
-      scope.startsWith("constant.numeric") ||
-      scope.startsWith("constant.language")
-    )
-      return { color: "token-constant" };
-    if (
-      scope === "entity.other.attribute-name" ||
-      scope === "entity.name.function" ||
-      scope === "variable.other.property" ||
-      scope === "variable.language.builtins" ||
-      scope === "support.function.builtin"
-    )
-      return { color: "token-constant" };
-    if (scope === "variable.parameter") return { color: "token-parameter" };
-    if (scope === "keyword.operator.or") return { color: "token-keyword" };
-    if (
-      scope.startsWith("keyword.operator") ||
-      scope.startsWith("punctuation.") ||
-      scope === "storage.type.function.arrow"
-    )
-      return { color: "token-punctuation" };
-    if (scope.startsWith("keyword.") || scope === "storage.modifier.rec")
-      return { color: "token-keyword" };
-    if (scope.startsWith("variable.")) return { color: "foreground" };
-  }
+    return { color: "foreground" };
+  for (let i = scopes.length - 1; i >= 0; i--)
+    for (const [pattern, paint] of scopeRules)
+      if (pattern.test(scopes[i])) return paint;
   return { color: "foreground" };
 }
 

@@ -51,7 +51,7 @@ in greet {
 
 </div>
 </div>
-<p class="tx-example__caption">Type annotations appear in amber. <code>tynix compile</code> checks and erases them, leaving ordinary Nix. A misspelling such as <code>user.nmae</code> produces <code>[TC0009] missing field `nmae`</code>.</p>
+<p class="tx-example__caption">Types appear in amber. <code>tynix compile</code> checks the annotations and erases them, leaving ordinary Nix. A misspelling such as <code>user.nmae</code> produces <code>[TC0009] missing field `nmae`</code>.</p>
 </div>
 </section>
 
