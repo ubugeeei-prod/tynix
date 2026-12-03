@@ -9,7 +9,7 @@ behavior.
 This guide walks an existing flake-based repository from zero to a checked
 surface.
 
-## 1. Add tynix to the toolchain
+## Add tynix to the toolchain
 
 Install the CLI (and language server) from the flake, or vendor the repository
 and run through the dev shell:
@@ -25,7 +25,7 @@ Verify it runs:
 tynix --version
 ```
 
-## 2. Create a project config
+## Create a project config
 
 From the repository root:
 
@@ -37,7 +37,7 @@ This writes a `tynix.config.tynix` plus starter files. Point `sourceDir`/`entrie
 at the directories where your typed `.tynix` files will live, and set
 `declarationDir` to where you'll keep ambient `.d.tynix` declarations.
 
-## 3. Type your first existing module — don't rewrite it
+## Type your first existing module — don't rewrite it
 
 Keep the runtime implementation in `.nix`. Describe its public API in a
 `.d.tynix` (or an inline `declare`) and consume it from typed `.tynix`:
@@ -61,7 +61,7 @@ path it compiles to. A sibling `lib.tynix` types `import ./lib.nix`; you do not
 restate that type in a `declare`. See
 [declarations](./tutorial/declarations.md#when-the-implementation-is-tynix).
 
-## 4. Type the flake surface
+## Type the flake surface
 
 A flake can be converted to `flake.tynix` directly; see the
 [flake tutorial](./tutorial/flakes-and-packages.md#a-flake). If you would
@@ -88,7 +88,7 @@ in {
 You stay on a stable, checked surface while the real flake logic remains
 untouched.
 
-## 5. Reuse bundled ecosystem declarations
+## Reuse bundled ecosystem declarations
 
 Instead of hand-writing ambient types for common dependencies, reuse the packs
 under `registry/`. Either copy them in, or reference them without vendoring by
@@ -107,7 +107,7 @@ Packs cover `nixpkgs.lib`, `pkgs` / `import nixpkgs`, `flake-utils`,
 `home-manager`, `nix-darwin`, `flake-parts`, `devenv`, and more — see
 [getting-started.md](./getting-started.md#bundled-ecosystem-declarations).
 
-## 6. Check the project and wire it into CI
+## Check the project and wire it into CI
 
 ```bash
 tynix check-project ./. --format json
@@ -117,7 +117,7 @@ This exits non-zero on type errors, so it gates a build directly. A typical CI
 step runs the same command; see [ci-cd.md](./ci-cd.md) for hardening notes and
 the JSON output contract.
 
-## 7. Grow coverage incrementally
+## Grow coverage incrementally
 
 - Start with the highest-value surfaces (your flake outputs, shared libraries).
 - Use `dynamic` / `unknown` / `any` at gradual boundaries and tighten them later
@@ -133,6 +133,8 @@ Any Nix file can be renamed to `.tynix`: the parser accepts the whole Nix
 expression language, and unannotated code is checked gradually (injected
 dependencies stay `dynamic`). Whether converting is worth it is a separate
 question. Modules whose value comes from the `config` fixpoint, such as NixOS
-modules, are typed as ordinary functions today, so ambient typing (steps 3–4)
-is often the better trade for them until `config`-aware typing lands (see the
+modules, are typed as ordinary functions today, so ambient typing (see
+[Type your first existing module](#type-your-first-existing-module-don-t-rewrite-it)
+and [Type the flake surface](#type-the-flake-surface)) is often the better
+trade for them until `config`-aware typing lands (see the
 [roadmap](./roadmap.md)).

@@ -46,7 +46,10 @@ Reference or Project groups.
   its description.
 - End a tutorial chapter with a `<div class="tx-pager">` holding
   `[← Previous title](...)` and `[Next title →](...)`. The build turns the
-  arrows into labelled previous and next tiles. Do not number chapters.
+  arrows into labelled previous and next tiles.
+- Do not number chapters, headings or steps. Ordered lists render without
+  numbers, as a stack of wells, so text must not refer to "step 3"; name the
+  step or link the section instead.
 - Code shown as tool output should be real output. When documenting syntax that
   is not implemented yet, mark it as upcoming.
 

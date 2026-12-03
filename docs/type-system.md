@@ -6,29 +6,29 @@ The `tynix` type system is a blend of Haskell and TypeScript. Its inference styl
 
 ## Core Features
 
-### 1. `dynamic`
+### `dynamic`
 
 Untyped code and external boundaries are represented as `dynamic`. It is close to `unknown`, but not a full top type. It receives special treatment in consistency checking rather than replacing the subtype lattice.
 
-### 2. `any`
+### `any`
 
 `any` is the fully unsound escape hatch. It is assignable to and from every
 type and is meant for the places where users explicitly want TypeScript-like
 "just let this through" behavior.
 
-### 3. `unknown`
+### `unknown`
 
 `unknown` is a top type. Any value can be treated as `unknown`, but `unknown`
 does not subtype concrete types without an explicit annotation or narrowing.
 
-### 4. Explicit casts with `as`
+### Explicit casts with `as`
 
 `tynix` supports TypeScript-style `expr as Type` assertions. Casts are still
 checked: they succeed for ordinary widening, structural narrowing, and explicit
 crossings of gradual boundaries such as `any`, `unknown`, or `dynamic`.
 Concrete unrelated casts remain errors.
 
-### 5. Structural subtyping and rows
+### Structural subtyping and rows
 
 Attribute sets are compared structurally rather than nominally.
 
@@ -52,7 +52,7 @@ is a row variable that relates the fields of an argument to those of a result.
 values are `AttrsOf T`; a record is a subtype of `AttrsOf T` when all of its
 fields fit `T`.
 
-### 6. Union
+### Union
 
 Union types are included to support partial adoption.
 
@@ -60,7 +60,7 @@ Union types are included to support partial adoption.
 String | Int
 ```
 
-### 7. Parametric polymorphism
+### Parametric polymorphism
 
 ```tynix
 id :: forall a. a -> a;
@@ -71,7 +71,7 @@ quantified variables. Unannotated `let` bindings get principal polymorphic
 types through Hindley-Milner let-polymorphism, so a signature is optional
 for generic helpers.
 
-### 8. Higher-kinded types
+### Higher-kinded types
 
 Type constructor application is treated as a first-class operation in the type language.
 
@@ -81,7 +81,7 @@ type Functor f = {
 };
 ```
 
-### 9. Conditional types
+### Conditional types
 
 The language includes a TypeScript-style `extends ? :` form.
 
@@ -89,7 +89,7 @@ The language includes a TypeScript-style `extends ? :` form.
 type Element t = t extends List (infer a) ? a : t;
 ```
 
-### 10. `infer`
+### `infer`
 
 `infer` introduces pattern variables inside the right-hand side of conditional types.
 
@@ -97,7 +97,7 @@ type Element t = t extends List (infer a) ? a : t;
 type ReturnOf f = f extends (infer a -> infer r) ? r : dynamic;
 ```
 
-### 11. Indexed dependent-ish containers
+### Indexed dependent-ish containers
 
 Lists can be preserved more precisely as indexed containers:
 
@@ -135,7 +135,7 @@ in xs
 # => rejected
 ```
 
-### 12. Numeric validation
+### Numeric validation
 
 `tynix` supports a small numeric refinement surface:
 
@@ -168,7 +168,7 @@ in xs
 # => accepted
 ```
 
-### 13. Units
+### Units
 
 Units are modeled as lightweight phantom wrappers over validated values:
 
@@ -196,7 +196,7 @@ in timeoutS
 # => rejected
 ```
 
-### 14. Effects
+### Effects
 
 Function types record the effects a call may perform: `String -> String ! {
 Trace }`. Effects are inferred from the builtins a body calls, generalized
@@ -205,31 +205,31 @@ e0`), bounded by signatures (`! {}` demands purity), and discharged by
 handlers (`builtins.tryEval` catches `Throw`). `flake.tynix` files must not
 perform `Impure`. Arrows written without `!` stay untracked.
 
-### 15. Linear types
+### Linear types
 
 `A %1 -> B` consumes its argument exactly once on every path; closures and
 unrestricted calls count as many uses.
 
-### 16. Capture tracking
+### Capture tracking
 
 `A ->{c} B` bounds the effectful capabilities a closure captures.
 
-### 17. Dependent arrows
+### Dependent arrows
 
 `(n :: Nat) -> Vec n a` lets the result depend on the argument's value,
 computed with the `Get`, `KeyOf`, `Length`, `Add`, `Sub`, and `Mul` operators.
 
-### 18. Opaque and phantom types
+### Opaque and phantom types
 
 `opaque type Id t = String;` is nominal and invariant, so phantom parameters
 are meaningful.
 
-### 19. Higher-rank polymorphism and kind annotations
+### Higher-rank polymorphism and kind annotations
 
 `forall` may appear in argument positions, `rec` fields generalize like `let`
 bindings, and alias parameters accept kinds such as `(f :: Type -> Type)`.
 
-### 20. Macros
+### Macros
 
 Hygienic, declarative, typed macros: `macro name { (pattern) => (template); };`.
 

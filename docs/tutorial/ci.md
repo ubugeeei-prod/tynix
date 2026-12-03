@@ -49,9 +49,9 @@ jobs:
 
 - Pin the tynix version (`/v0.5.0`) so a new release cannot change your build
   without a pull request. Bump it deliberately, like any other dependency.
-- The second step fails when someone edits a `.tynix` file without committing
+- The "Build and verify generated files are committed" step fails when someone edits a `.tynix` file without committing
   the regenerated output, or edits generated `.nix` by hand.
-- If you do not commit generated files, drop the second step and run
+- If you do not commit generated files, drop that step and run
   `tynix build` wherever the `.nix` is consumed instead.
 
 > [!TIP]
