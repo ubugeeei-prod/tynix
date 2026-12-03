@@ -342,7 +342,7 @@ aliases, or in `declare` blocks.
 
 ### Primitive Constructors
 
-```tynix
+```tynix-type
 String
 Int
 Float
@@ -358,7 +358,7 @@ unknown
 
 ### Literal Singleton Types
 
-```tynix
+```tynix-type
 "tynix"
 1
 1.5
@@ -368,7 +368,7 @@ false
 
 ### Function Types
 
-```tynix
+```tynix-type
 Int -> Int
 String -> { name :: String; }
 Int %1 -> Int
@@ -394,7 +394,7 @@ See [Effects, Linearity & Macros](./reference/advanced-types.md) for the rules.
 
 ### Record Types
 
-```tynix
+```tynix-type
 { name :: String; version :: String; }
 { name :: String; version? :: String; }
 { name :: String; ... }
@@ -412,7 +412,7 @@ See [Effects, Linearity & Macros](./reference/advanced-types.md) for the rules.
 
 ### Dictionaries
 
-```tynix
+```tynix-type
 AttrsOf Int
 AttrsOf (List String)
 ```
@@ -424,14 +424,14 @@ AttrsOf (List String)
 
 ### Union Types
 
-```tynix
+```tynix-type
 String | Int
 { ok :: true; value :: a; } | { ok :: false; error :: e; }
 ```
 
 ### Parametric Polymorphism
 
-```tynix
+```tynix-type
 forall a. a -> a
 forall f a. f a -> f a
 forall f a b. Functor f => (a -> b) -> f a -> f b
@@ -454,7 +454,7 @@ parameters are invariant, so a phantom parameter such as `t` in `Id t` keeps
 
 ### Type-Level Operators
 
-```tynix
+```tynix-type
 Get { port :: Int; } "port"   # Int
 KeyOf { a :: Int; b :: Int; } # "a" | "b"
 Length (Vec 3 Int)            # 3
@@ -484,14 +484,14 @@ type ReturnOf f = f extends (infer a -> infer r) ? r : dynamic;
 
 `Tuple` is the heterogeneous fixed-length sequence form.
 
-```tynix
+```tynix-type
 Tuple [Int String]
 Tuple [1 "x" true]
 ```
 
 ### Indexed Containers
 
-```tynix
+```tynix-type
 Vec 3 Int
 Matrix 2 4 Float
 Tensor [2 3 4] Number
@@ -501,7 +501,7 @@ Tensor [2 (Range 1 2 Nat) 1] Int
 
 ### Numeric Validators
 
-```tynix
+```tynix-type
 Nat
 Range 0 10 Int
 Range 0 5000 Nat
@@ -514,7 +514,7 @@ A numeric literal is a subtype of a validator when it satisfies it: `3` fits
 
 ### Units
 
-```tynix
+```tynix-type
 Unit "ms" Nat
 Unit "ms" (Range 0 5000 Nat)
 Unit "MiB" Int

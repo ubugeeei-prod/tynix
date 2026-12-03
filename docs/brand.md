@@ -237,19 +237,22 @@ the only thing that stands out.
 
 | Token | Color |
 | --- | --- |
-| type-only syntax: `::`, `type`, `declare`, `forall`, `extends`, `infer`, `as`, type names | Annotation Amber `#F2B441` |
+| everything erased: signatures (name included), `type` and `declare` statements, casts, typed binders' types, macros | Annotation Amber `#F2B441` |
+| punctuation inside erased syntax: `;`, braces, parentheses | `#A8874F` |
 | gradual types: `dynamic`, `unknown`, `any` | Annotation Amber, italic |
 | keywords: `let`, `in`, `if`, `with`, `rec`, `inherit`, `import` | `#8CB2FF` |
 | strings and paths | `#A6D6B8` |
-| attribute names, numbers, `true`, `false`, `null` | `#7FD0DC` |
-| lambda parameters | `#D9B7C9` |
+| attribute names (bound and selected), builtins, numbers, `true`, `false`, `null` | `#7FD0DC` |
+| lambda parameters and formals | `#D9B7C9` |
 | comments | `#7A8292`, italic |
 | `# @tynix-ignore` / `# @tynix-expected` | `#E4E7ED`, semibold |
 | operators and punctuation | `#7F8798` |
 | plain text | `#D5D9E1` |
 
 The colors are Ox Content theme tokens (`--octc-syntax-*`), so blocks the
-built-in highlighter paints (nix, bash, json, yaml, ts) use the same palette.
+built-in highlighter paints (bash, yaml, ts) use the same palette. `nix` blocks
+are painted by the tynix grammar, so a `.tynix` file and the `.nix` it
+compiles to are colored by the same rules.
 
 ```tynix
 type Package = { pname :: String; version :: String; };
@@ -261,11 +264,10 @@ let
 in describe hello
 ```
 
-The TextMate grammar used for docs highlighting lives in
-[`docs/.vite/tynix-grammar.ts`](https://github.com/ubugeeei-prod/tynix/blob/main/docs/.vite/tynix-grammar.ts),
+The docs use the same TextMate grammar as the VS Code extension,
+[`editors/vscode/syntaxes/tynix.tmLanguage.json`](https://github.com/ubugeeei-prod/tynix/blob/main/editors/vscode/syntaxes/tynix.tmLanguage.json),
 and [`docs/.vite/highlight.ts`](https://github.com/ubugeeei-prod/tynix/blob/main/docs/.vite/highlight.ts)
-applies it after the site is built. Editors get semantic highlighting from the
-language server instead.
+maps its scopes to these tokens after the site is built.
 
 ## Imagery and layout
 

@@ -80,56 +80,81 @@
  18 "}" meta.binding.tynix string.quoted.double.tynix meta.embedded.interpolation.tynix punctuation.section.embedded.end.tynix
  18 "\"" meta.binding.tynix string.quoted.double.tynix punctuation.definition.string.end.tynix
  18 ";" meta.binding.tynix punctuation.terminator.binding.tynix
- 19 "widened" meta.binding.tynix entity.other.attribute-name.tynix
+ 19 "mkTyped" meta.binding.tynix entity.name.function.tynix
  19 "=" meta.binding.tynix keyword.operator.assignment.tynix
- 19 "1" meta.binding.tynix constant.numeric.integer.tynix
- 19 "as" meta.binding.tynix meta.cast.tynix keyword.control.as.tynix
- 19 "Number" meta.binding.tynix meta.cast.tynix support.type.primitive.tynix
+ 19 "{" meta.binding.tynix meta.braces.tynix punctuation.section.braces.begin.tynix
+ 19 "name" meta.binding.tynix meta.braces.tynix meta.parameter.typed.tynix variable.parameter.tynix
+ 19 "::" meta.binding.tynix meta.braces.tynix meta.parameter.typed.tynix keyword.operator.type.annotation.tynix
+ 19 "String" meta.binding.tynix meta.braces.tynix meta.parameter.typed.tynix support.type.primitive.tynix
+ 19 "," meta.binding.tynix meta.braces.tynix punctuation.separator.comma.tynix
+ 19 "greeting" meta.binding.tynix meta.braces.tynix variable.parameter.tynix
+ 19 "?" meta.binding.tynix meta.braces.tynix keyword.operator.default.tynix
+ 19 "\"" meta.binding.tynix meta.braces.tynix string.quoted.double.tynix punctuation.definition.string.begin.tynix
+ 19 "hi" meta.binding.tynix meta.braces.tynix string.quoted.double.tynix
+ 19 "\"" meta.binding.tynix meta.braces.tynix string.quoted.double.tynix punctuation.definition.string.end.tynix
+ 19 "," meta.binding.tynix meta.braces.tynix punctuation.separator.comma.tynix
+ 19 "..." meta.binding.tynix meta.braces.tynix keyword.operator.ellipsis.tynix
+ 19 "}" meta.binding.tynix meta.braces.tynix punctuation.section.braces.end.tynix
+ 19 ":" meta.binding.tynix storage.type.function.arrow.tynix
+ 19 "\"" meta.binding.tynix string.quoted.double.tynix punctuation.definition.string.begin.tynix
+ 19 "${" meta.binding.tynix string.quoted.double.tynix meta.embedded.interpolation.tynix punctuation.section.embedded.begin.tynix
+ 19 "greeting" meta.binding.tynix string.quoted.double.tynix meta.embedded.interpolation.tynix variable.other.readwrite.tynix
+ 19 "}" meta.binding.tynix string.quoted.double.tynix meta.embedded.interpolation.tynix punctuation.section.embedded.end.tynix
+ 19 "${" meta.binding.tynix string.quoted.double.tynix meta.embedded.interpolation.tynix punctuation.section.embedded.begin.tynix
+ 19 "name" meta.binding.tynix string.quoted.double.tynix meta.embedded.interpolation.tynix variable.other.readwrite.tynix
+ 19 "}" meta.binding.tynix string.quoted.double.tynix meta.embedded.interpolation.tynix punctuation.section.embedded.end.tynix
+ 19 "\"" meta.binding.tynix string.quoted.double.tynix punctuation.definition.string.end.tynix
  19 ";" meta.binding.tynix punctuation.terminator.binding.tynix
- 20 "narrowed" meta.binding.tynix entity.other.attribute-name.tynix
+ 20 "widened" meta.binding.tynix entity.other.attribute-name.tynix
  20 "=" meta.binding.tynix keyword.operator.assignment.tynix
- 20 "payload" meta.binding.tynix variable.other.readwrite.tynix
+ 20 "1" meta.binding.tynix constant.numeric.integer.tynix
  20 "as" meta.binding.tynix meta.cast.tynix keyword.control.as.tynix
- 20 "{" meta.binding.tynix meta.cast.tynix meta.type.record.tynix punctuation.section.braces.begin.tynix
- 20 "value" meta.binding.tynix meta.cast.tynix meta.type.record.tynix meta.type.field.tynix entity.other.attribute-name.tynix
- 20 "::" meta.binding.tynix meta.cast.tynix meta.type.record.tynix meta.type.field.tynix keyword.operator.type.annotation.tynix
- 20 "String" meta.binding.tynix meta.cast.tynix meta.type.record.tynix meta.type.field.tynix support.type.primitive.tynix
- 20 ";" meta.binding.tynix meta.cast.tynix meta.type.record.tynix meta.type.field.tynix punctuation.terminator.field.tynix
- 20 "}" meta.binding.tynix meta.cast.tynix meta.type.record.tynix punctuation.section.braces.end.tynix
+ 20 "Number" meta.binding.tynix meta.cast.tynix support.type.primitive.tynix
  20 ";" meta.binding.tynix punctuation.terminator.binding.tynix
- 21 "chained" meta.binding.tynix entity.other.attribute-name.tynix
+ 21 "narrowed" meta.binding.tynix entity.other.attribute-name.tynix
  21 "=" meta.binding.tynix keyword.operator.assignment.tynix
- 21 "(" meta.binding.tynix punctuation.section.parens.begin.tynix
- 21 "import" meta.binding.tynix keyword.control.import.tynix
- 21 "./opaque.nix" meta.binding.tynix string.unquoted.path.tynix
- 21 ")" meta.binding.tynix punctuation.section.parens.end.tynix
+ 21 "payload" meta.binding.tynix variable.other.readwrite.tynix
  21 "as" meta.binding.tynix meta.cast.tynix keyword.control.as.tynix
- 21 "dynamic" meta.binding.tynix meta.cast.tynix support.type.primitive.gradual.tynix
- 21 "as" meta.binding.tynix meta.cast.tynix keyword.control.as.tynix
- 21 "Int" meta.binding.tynix meta.cast.tynix support.type.primitive.tynix
+ 21 "{" meta.binding.tynix meta.cast.tynix meta.type.record.tynix punctuation.section.braces.begin.tynix
+ 21 "value" meta.binding.tynix meta.cast.tynix meta.type.record.tynix meta.type.field.tynix entity.other.attribute-name.tynix
+ 21 "::" meta.binding.tynix meta.cast.tynix meta.type.record.tynix meta.type.field.tynix keyword.operator.type.annotation.tynix
+ 21 "String" meta.binding.tynix meta.cast.tynix meta.type.record.tynix meta.type.field.tynix support.type.primitive.tynix
+ 21 ";" meta.binding.tynix meta.cast.tynix meta.type.record.tynix meta.type.field.tynix punctuation.terminator.field.tynix
+ 21 "}" meta.binding.tynix meta.cast.tynix meta.type.record.tynix punctuation.section.braces.end.tynix
  21 ";" meta.binding.tynix punctuation.terminator.binding.tynix
- 22 "in" keyword.other.in.tynix
- 22 "{" meta.braces.tynix punctuation.section.braces.begin.tynix
- 23 "int" meta.braces.tynix meta.binding.tynix entity.other.attribute-name.tynix
- 23 "=" meta.braces.tynix meta.binding.tynix keyword.operator.assignment.tynix
- 23 "id" meta.braces.tynix meta.binding.tynix variable.other.readwrite.tynix
- 23 "1" meta.braces.tynix meta.binding.tynix constant.numeric.integer.tynix
- 23 ";" meta.braces.tynix meta.binding.tynix punctuation.terminator.binding.tynix
- 24 "result" meta.braces.tynix meta.binding.tynix entity.other.attribute-name.tynix
+ 22 "chained" meta.binding.tynix entity.other.attribute-name.tynix
+ 22 "=" meta.binding.tynix keyword.operator.assignment.tynix
+ 22 "(" meta.binding.tynix punctuation.section.parens.begin.tynix
+ 22 "import" meta.binding.tynix keyword.control.import.tynix
+ 22 "./opaque.nix" meta.binding.tynix string.unquoted.path.tynix
+ 22 ")" meta.binding.tynix punctuation.section.parens.end.tynix
+ 22 "as" meta.binding.tynix meta.cast.tynix keyword.control.as.tynix
+ 22 "dynamic" meta.binding.tynix meta.cast.tynix support.type.primitive.gradual.tynix
+ 22 "as" meta.binding.tynix meta.cast.tynix keyword.control.as.tynix
+ 22 "Int" meta.binding.tynix meta.cast.tynix support.type.primitive.tynix
+ 22 ";" meta.binding.tynix punctuation.terminator.binding.tynix
+ 23 "in" keyword.other.in.tynix
+ 23 "{" meta.braces.tynix punctuation.section.braces.begin.tynix
+ 24 "int" meta.braces.tynix meta.binding.tynix entity.other.attribute-name.tynix
  24 "=" meta.braces.tynix meta.binding.tynix keyword.operator.assignment.tynix
- 24 "fromUnknown" meta.braces.tynix meta.binding.tynix variable.other.readwrite.tynix
- 24 "as" meta.braces.tynix meta.binding.tynix meta.cast.tynix keyword.control.as.tynix
- 24 "Int" meta.braces.tynix meta.binding.tynix meta.cast.tynix support.type.primitive.tynix
+ 24 "id" meta.braces.tynix meta.binding.tynix variable.other.readwrite.tynix
+ 24 "1" meta.braces.tynix meta.binding.tynix constant.numeric.integer.tynix
  24 ";" meta.braces.tynix meta.binding.tynix punctuation.terminator.binding.tynix
- 25 "typed" meta.braces.tynix meta.binding.tynix entity.other.attribute-name.tynix
+ 25 "result" meta.braces.tynix meta.binding.tynix entity.other.attribute-name.tynix
  25 "=" meta.braces.tynix meta.binding.tynix keyword.operator.assignment.tynix
- 25 "[" meta.braces.tynix meta.binding.tynix meta.list.tynix punctuation.section.brackets.begin.tynix
- 25 "(" meta.braces.tynix meta.binding.tynix meta.list.tynix punctuation.section.parens.begin.tynix
- 25 "consume" meta.braces.tynix meta.binding.tynix meta.list.tynix variable.other.readwrite.tynix
- 25 "1" meta.braces.tynix meta.binding.tynix meta.list.tynix constant.numeric.integer.tynix
- 25 "as" meta.braces.tynix meta.binding.tynix meta.list.tynix meta.cast.tynix keyword.control.as.tynix
- 25 "Int" meta.braces.tynix meta.binding.tynix meta.list.tynix meta.cast.tynix support.type.primitive.tynix
- 25 ")" meta.braces.tynix meta.binding.tynix meta.list.tynix punctuation.section.parens.end.tynix
- 25 "]" meta.braces.tynix meta.binding.tynix meta.list.tynix punctuation.section.brackets.end.tynix
+ 25 "fromUnknown" meta.braces.tynix meta.binding.tynix variable.other.readwrite.tynix
+ 25 "as" meta.braces.tynix meta.binding.tynix meta.cast.tynix keyword.control.as.tynix
+ 25 "Int" meta.braces.tynix meta.binding.tynix meta.cast.tynix support.type.primitive.tynix
  25 ";" meta.braces.tynix meta.binding.tynix punctuation.terminator.binding.tynix
- 26 "}" meta.braces.tynix punctuation.section.braces.end.tynix
+ 26 "typed" meta.braces.tynix meta.binding.tynix entity.other.attribute-name.tynix
+ 26 "=" meta.braces.tynix meta.binding.tynix keyword.operator.assignment.tynix
+ 26 "[" meta.braces.tynix meta.binding.tynix meta.list.tynix punctuation.section.brackets.begin.tynix
+ 26 "(" meta.braces.tynix meta.binding.tynix meta.list.tynix punctuation.section.parens.begin.tynix
+ 26 "consume" meta.braces.tynix meta.binding.tynix meta.list.tynix variable.other.readwrite.tynix
+ 26 "1" meta.braces.tynix meta.binding.tynix meta.list.tynix constant.numeric.integer.tynix
+ 26 "as" meta.braces.tynix meta.binding.tynix meta.list.tynix meta.cast.tynix keyword.control.as.tynix
+ 26 "Int" meta.braces.tynix meta.binding.tynix meta.list.tynix meta.cast.tynix support.type.primitive.tynix
+ 26 ")" meta.braces.tynix meta.binding.tynix meta.list.tynix punctuation.section.parens.end.tynix
+ 26 "]" meta.braces.tynix meta.binding.tynix meta.list.tynix punctuation.section.brackets.end.tynix
+ 26 ";" meta.braces.tynix meta.binding.tynix punctuation.terminator.binding.tynix
+ 27 "}" meta.braces.tynix punctuation.section.braces.end.tynix

@@ -220,10 +220,13 @@
           "name": "punctuation.section.braces.begin.tynix"
         }
       },
-      "end": "\\}",
+      "end": "(\\})(?:\\s*(;))?",
       "endCaptures": {
-        "0": {
+        "1": {
           "name": "punctuation.section.braces.end.tynix"
+        },
+        "2": {
+          "name": "punctuation.terminator.statement.tynix"
         }
       },
       "patterns": [
@@ -388,6 +391,9 @@
           "include": "#lambda-head"
         },
         {
+          "include": "#interpolation"
+        },
+        {
           "include": "#braces"
         },
         {
@@ -462,11 +468,11 @@
     "number": {
       "patterns": [
         {
-          "match": "(?<![A-Za-z0-9_'\\-.])(?:\\d+\\.\\d*|\\.\\d+)(?:[eE][+-]?\\d+)?(?![A-Za-z0-9_'.])",
+          "match": "(?<![A-Za-z0-9_'.])(?<![A-Za-z0-9_']-)(?:\\d+\\.\\d*|\\.\\d+)(?:[eE][+-]?\\d+)?(?![A-Za-z0-9_'.])",
           "name": "constant.numeric.float.tynix"
         },
         {
-          "match": "(?<![A-Za-z0-9_'\\-.])\\d+(?![A-Za-z0-9_'.])",
+          "match": "(?<![A-Za-z0-9_'.])(?<![A-Za-z0-9_']-)\\d+(?![A-Za-z0-9_'.])",
           "name": "constant.numeric.integer.tynix"
         }
       ]
@@ -883,8 +889,32 @@
     "formal": {
       "patterns": [
         {
+          "comment": "a typed lambda formal: `{ name :: String, version ? \"1\" }`. The type runs to the next `,`, `}` or default `?`; a field followed by `;` is an attribute-set signature instead.",
+          "name": "meta.parameter.typed.tynix",
+          "begin": "(?:(?<=[{,])(?<!\\$\\{)|^)\\s*(?!(?:inherit|let|in|if|then|else|with|assert|rec|or|import|true|false|null)(?![A-Za-z0-9_'\\-]))([A-Za-z_][A-Za-z0-9_'\\-]*)\\s*(::)(?!:)(?=[^;]*[,}])",
+          "beginCaptures": {
+            "1": {
+              "name": "variable.parameter.tynix"
+            },
+            "2": {
+              "name": "keyword.operator.type.annotation.tynix"
+            }
+          },
+          "end": "(?=[,}])|(\\?)",
+          "endCaptures": {
+            "1": {
+              "name": "keyword.operator.default.tynix"
+            }
+          },
+          "patterns": [
+            {
+              "include": "#type"
+            }
+          ]
+        },
+        {
           "comment": "an item of a lambda formals list",
-          "match": "(?:(?<=[{,])|^)\\s*(?!(?:inherit|let|in|if|then|else|with|assert|rec|or|import|true|false|null)(?![A-Za-z0-9_'\\-]))([A-Za-z_][A-Za-z0-9_'\\-]*)(?:\\s*(\\?)|(?=\\s*(?:,|\\}|$)))",
+          "match": "(?:(?<=[{,])(?<!\\$\\{)|^)\\s*(?!(?:inherit|let|in|if|then|else|with|assert|rec|or|import|true|false|null)(?![A-Za-z0-9_'\\-]))([A-Za-z_][A-Za-z0-9_'\\-]*)(?:\\s*(\\?)|(?=\\s*(?:,|\\}|$)))",
           "captures": {
             "1": {
               "name": "variable.parameter.tynix"

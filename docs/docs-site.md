@@ -16,8 +16,7 @@ running as a Vite plugin, and is served by a Cloudflare Worker as static assets.
 | `docs/*.md`, `docs/tutorial/`, `docs/reference/` | pages; the URL is the file path without `.md` |
 | `docs/public/` | copied verbatim to the site root: brand assets, `og-image.png`, `install.sh`, `_headers`, `_redirects` |
 | `docs/.vite/brand.ts` | palette, fonts, code tokens, CSS and JS layered on the Ox Content theme (see [Brand](./brand.md)) |
-| `docs/.vite/tynix-grammar.ts` | the TextMate grammar used to highlight `tynix` code fences |
-| `docs/.vite/highlight.ts` | the post-build pass that highlights `tynix` fences with that grammar and frames every code block with a title bar and copy button |
+| `docs/.vite/highlight.ts` | the post-build pass that highlights `tynix`, `nix` and `tynix-type` fences with the VS Code extension's TextMate grammar (`editors/vscode/syntaxes/tynix.tmLanguage.json`), fixes the languages the native highlighter gets wrong (JSON, Lua, EBNF), and frames every code block with a title bar and copy button |
 | `vite.docs.config.ts` | site configuration: navigation, theme, highlighting, search, OG metadata |
 | `deploy/docs/` | the Cloudflare project: `cloudflare.config.ts` (Worker, domain) and `wrangler.config.ts` (assets directory) for the `cf` CLI |
 
@@ -36,6 +35,13 @@ Reference or Project groups.
 - Use `tynix` as the fence language for `.tynix` and `.d.tynix` code, and add a
   file name in brackets to give a block a title: ```` ```tynix [hello.tynix] ````.
   `{2,4-5}` after the language highlights lines.
+- Use `tynix-type` for a block that shows only types (`Int -> Int`,
+  `{ name :: String; }`, `forall a. a -> a`), so it is read in the type
+  context instead of as an expression. Use `text` for command output.
+- Highlighting bugs in `tynix` or `nix` blocks are grammar bugs: fix them in
+  `editors/vscode/scripts/build-grammar.mjs` and add a case to
+  `editors/vscode/src/grammar.spec.ts`, so the editor and the site stay in
+  step.
 - GitHub-style alerts (`> [!NOTE]`, `> [!TIP]`, `> [!WARNING]`,
   `> [!IMPORTANT]`) render as callouts.
 - Diagrams are inline SVG inside `<figure class="tx-diagram">`, using the

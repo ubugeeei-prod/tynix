@@ -68,6 +68,9 @@ export const codeTokens = {
   "syntax-token-parameter": "#D9B7C9",
   "syntax-token-punctuation": "#7F8798",
   "syntax-token-annotation": palette.amber,
+  // Punctuation inside erased syntax (`;`, braces, `=` of an alias): amber,
+  // stepped back so the type names carry the line.
+  "syntax-token-annotation-punctuation": "#A8874F",
 };
 
 export const themeColors = {
