@@ -272,9 +272,11 @@ language server instead.
 - Group with wells, spacing and type, never with rules. No divider lines
   between list items, table rows, sections or the footer, and no accent bars
   on the edge of callouts or the current page.
-- Order is shown by position. Tutorial chapters, the sidebar and the
-  previous / next tiles carry no step numbers or numbered badges; refer to a
-  chapter by its title and link it.
+- Order is shown by position. Tutorial chapters, the sidebar, the
+  previous / next tiles, headings and ordered lists carry no step numbers or
+  numbered badges: an ordered list renders as one segmented stack of wells.
+  Refer to a chapter, section or step by its name and link it, never by its
+  position.
 - Text and color carry meaning; icons and illustrations do not. Keep vector
   art to the mark and to diagrams that explain something, and keep diagram
   boxes as flat filled tiles without outlines.

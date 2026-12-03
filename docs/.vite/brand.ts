@@ -786,6 +786,42 @@ export const themeCss = css`
     }
   }
 
+  /* ---------- Ordered lists: a stack of wells ----------
+     Sequences read top to bottom, so they need no counters. Each item is a
+     segment of one rounded stack; the empty string marker keeps list
+     semantics that list-style: none drops in some screen readers. */
+  .content ol:not(.tx-chapters > ol) {
+    list-style-type: "";
+    display: grid;
+    gap: 3px;
+    padding: 0;
+    margin: 1.25rem 0 1.5rem;
+  }
+  .content ol:not(.tx-chapters > ol) > li {
+    margin: 0;
+    padding: 0.7rem 1.05rem;
+    border-radius: 5px;
+    background: var(--tx-well);
+    line-height: 1.6;
+  }
+  .content ol:not(.tx-chapters > ol) > li:first-child {
+    border-top-left-radius: var(--tx-radius-md);
+    border-top-right-radius: var(--tx-radius-md);
+  }
+  .content ol:not(.tx-chapters > ol) > li:last-child {
+    border-bottom-left-radius: var(--tx-radius-md);
+    border-bottom-right-radius: var(--tx-radius-md);
+  }
+  .content ol:not(.tx-chapters > ol) > li > p {
+    margin: 0;
+  }
+  .content ol:not(.tx-chapters > ol) > li > :is(ul, ol) {
+    margin: 0.4rem 0 0;
+  }
+  .content ol:not(.tx-chapters > ol) > li > .tx-code {
+    margin: 0.75rem 0 0.25rem;
+  }
+
   /* ---------- Docs content helpers ---------- */
 
   /* Chapter tiles. The source is an ordered list; order is reading order,
