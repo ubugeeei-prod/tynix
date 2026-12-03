@@ -151,10 +151,20 @@ test("unary minus and dynamic attribute names", async () => {
   await assertScope("x = -1.5;", "1.5", "constant.numeric.float");
   // `x-3` is one identifier.
   await assertScope("x-3", "x-3", "variable.other.readwrite");
-  for (const src of ["cfg.${key}.port", "cfg ? ${key}", "{ a = cfg.${key}; }"]) {
+  for (const src of [
+    "cfg.${key}.port",
+    "cfg ? ${key}",
+    "{ a = cfg.${key}; }",
+  ]) {
     const key = await scopesOf(src, "key");
-    assert.ok(key.some((s) => s.startsWith("meta.embedded.interpolation")), key.join(" "));
-    assert.ok(!key.some((s) => s.startsWith("variable.parameter")), key.join(" "));
+    assert.ok(
+      key.some((s) => s.startsWith("meta.embedded.interpolation")),
+      key.join(" "),
+    );
+    assert.ok(
+      !key.some((s) => s.startsWith("variable.parameter")),
+      key.join(" "),
+    );
   }
 });
 
