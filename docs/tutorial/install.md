@@ -1,9 +1,9 @@
 ---
-title: "1. Install"
+title: "Install"
 description: Install the tynix CLI and the tynix-lsp language server with the installer script or Nix.
 ---
 
-# 1. Install
+# Install
 
 tynix ships as two executables:
 
@@ -38,7 +38,7 @@ nix profile install github:ubugeeei-prod/tynix
 ```
 
 The default package is `tynix-toolchain`, which contains both the `tynix` CLI
-and the `tynix-lsp` language server (you need the server in step 10). The
+and the `tynix-lsp` language server (you need the server in [Editor setup](./editor.md)). The
 binaries are also available on their own:
 
 ```bash
@@ -87,10 +87,10 @@ git init
 The `git init` matters. tynix treats the nearest directory that contains `.git`,
 `flake.nix`, `tynix.config.tynix`, `cabal.project` or `pnpm-workspace.yaml` as the
 *workspace root*, and it discovers `.d.tynix` declaration files anywhere under
-that root. You will rely on that in step 6.
+that root. You will rely on that in [Typing existing .nix](./declarations.md).
 
 <div class="tx-pager">
 
-[← Tutorial overview](./index.md) [2. Your first file →](./first-file.md)
+[← Tutorial overview](./index.md) [Your first file →](./first-file.md)
 
 </div>

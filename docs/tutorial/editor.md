@@ -1,9 +1,9 @@
 ---
-title: "10. Editor setup"
+title: "Editor setup"
 description: Connect VS Code, Zed or Neovim to the tynix language server, and diagnose the setup with tynix doctor.
 ---
 
-# 10. Editor setup
+# Editor setup
 
 Everything `tynix check` tells you, the language server tells you while you
 type: diagnostics with their codes, underlined at the exact span the checker
@@ -14,7 +14,7 @@ bindings (`TL0001`, shown faded) and uses of declarations documented as
 `@deprecated` (`TL0002`, shown struck through). See
 [diagnostics](../diagnostics.md#language-server-lints-tlxxxx).
 
-The server is the `tynix-lsp` binary from step 1. Every editor integration
+The server is the `tynix-lsp` binary from [Install](./install.md). Every editor integration
 starts it over stdio; the integrations differ only in how they are installed.
 
 ## The quick way: `tynix ide install`
@@ -105,7 +105,7 @@ server log that is useful when debugging a client.
 
 ## Try it
 
-Open `package.tynix` from step 9 and:
+Open `package.tynix` from [Typing a flake and a package.nix](./flakes-and-packages.md) and:
 
 1. hover `mkDerivation` to see `MkDerivationArgs -> Derivation`;
 2. delete the `version` line and watch the `TC0009` diagnostic appear on the
@@ -114,6 +114,6 @@ Open `package.tynix` from step 9 and:
 
 <div class="tx-pager">
 
-[← 9. Flakes and packages](./flakes-and-packages.md) [11. Projects →](./projects.md)
+[← Flakes and packages](./flakes-and-packages.md) [Projects →](./projects.md)
 
 </div>

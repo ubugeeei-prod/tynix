@@ -6,7 +6,7 @@ description: A hands-on, step-by-step tour of tynix, from installing the CLI to 
 # Tutorial
 
 This tutorial takes you from an empty directory to a type-checked flake that
-runs in CI. Each step builds on the previous one and every example is a real
+runs in CI. Each chapter builds on the previous one and every example is a real
 file that you can check with `tynix check`.
 
 You should be comfortable reading Nix. No TypeScript or Haskell knowledge is
@@ -19,29 +19,35 @@ package description, describe an untyped `.nix` module with a declaration file,
 write generic helpers, author a `flake.tynix`, and finally turn the directory into
 a tynix project that `tynix check-project` verifies on every pull request.
 
-## Steps
+## Chapters
 
-<div class="tx-steps">
+<div class="tx-chapters">
 
-1. [Install](./install.md): get the `tynix` CLI and language server.
-2. [Your first .tynix file](./first-file.md): check it, compile it, read an error.
-3. [Annotations and inference](./annotations.md): signatures, literal types, functions and polymorphism.
-4. [Attribute sets and structural typing](./attrsets.md): records, width subtyping, unions and dynamic keys.
-5. [Gradual typing](./gradual.md): `dynamic`, `unknown`, `any`, `as` casts and directives.
-6. [Typing existing .nix](./declarations.md): `.d.tynix` files, `declare` blocks and `tynix emit`.
-7. [Generics and higher-kinded types](./generics.md): `forall`, generic aliases and kinds.
-8. [Conditional types and infer](./conditional-types.md): type-level pattern matching.
-9. [Typing a flake and a package.nix](./flakes-and-packages.md): real-world Nix shapes.
-10. [Editor setup](./editor.md): `tynix ide install`, `tynix doctor` and the language server.
-11. [Projects](./projects.md): `tynix init`, `tynix.config.tynix`, `check-project` and `build`.
-12. [CI integration](./ci.md): gate pull requests on the checker.
+1. [Install](./install.md) Get the `tynix` CLI and language server.
+2. [Your first .tynix file](./first-file.md) Check it, compile it, read an error.
+3. [Annotations and inference](./annotations.md) Signatures, literal types, functions and polymorphism.
+4. [Attribute sets and structural typing](./attrsets.md) Records, width subtyping, unions and dynamic keys.
+5. [Gradual typing](./gradual.md) `dynamic`, `unknown`, `any`, `as` casts and directives.
+6. [Typing existing .nix](./declarations.md) `.d.tynix` files, `declare` blocks and `tynix emit`.
+7. [Generics and higher-kinded types](./generics.md) `forall`, generic aliases and kinds.
+8. [Conditional types and infer](./conditional-types.md) Type-level pattern matching.
+9. [Typing a flake and a package.nix](./flakes-and-packages.md) Real-world Nix shapes.
+10. [Editor setup](./editor.md) `tynix ide install`, `tynix doctor` and the language server.
+11. [Projects](./projects.md) `tynix init`, `tynix.config.tynix`, `check-project` and `build`.
+12. [CI integration](./ci.md) Gate pull requests on the checker.
 
-Going further, each of these stands on its own:
+</div>
 
-- [13. Effects](./effects.md): tracing, throwing, reading, fetching, purity and pure flakes.
-- [14. Linearity and captures](./linear-types.md): consume-once arguments and what closures may hold.
-- [15. Dependent and opaque types](./dependent-types.md): value-indexed results, phantom types and kinds.
-- [16. Macros](./macros.md): hygienic, declarative, typed code generation.
+## Going further
+
+Each of these stands on its own.
+
+<div class="tx-chapters">
+
+- [Effects](./effects.md) Tracing, throwing, reading, fetching, purity and pure flakes.
+- [Linearity and captures](./linear-types.md) Consume-once arguments and what closures may hold.
+- [Dependent and opaque types](./dependent-types.md) Value-indexed results, phantom types and kinds.
+- [Macros](./macros.md) Hygienic, declarative, typed code generation.
 
 </div>
 
@@ -64,6 +70,6 @@ Going further, each of these stands on its own:
 
 <div class="tx-pager">
 
-[Start: 1. Install →](./install.md)
+[Install →](./install.md)
 
 </div>

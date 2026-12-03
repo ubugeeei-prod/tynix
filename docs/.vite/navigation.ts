@@ -5,6 +5,27 @@ function route(path: string): string {
   return path.replace(/\/index\.html$/, "/").replace(/\/$/, "") || "/";
 }
 
+// Pager links are written in Markdown as `[← Title](...)` and `[Title →](...)`.
+// The arrows only say which way a link points: turn them into a direction
+// class and a text label so each link renders as a labelled tile.
+const pagerLink = /<a href="([^"]+)">((?:(?!<\/a>)[\s\S])*?)<\/a>/gu;
+
+function processPager(pager: string): string {
+  // A source link to ./index.md means the parent overview. SSG moves each
+  // chapter into its own directory but leaves this particular link at ./index.html.
+  return pager
+    .replaceAll('href="./index.html"', 'href="../index.html"')
+    .replace(pagerLink, (anchor, href: string, text: string) => {
+      const previous = text.match(/^\s*←\s*([\s\S]*?)\s*$/u);
+      if (previous)
+        return `<a class="tx-pager__prev" href="${href}"><span class="tx-pager__label">Previous</span>${previous[1]}</a>`;
+      const next = text.match(/^\s*([\s\S]*?)\s*→\s*$/u);
+      if (next)
+        return `<a class="tx-pager__next" href="${href}"><span class="tx-pager__label">Next</span>${next[1]}</a>`;
+      return anchor;
+    });
+}
+
 /** Mark the current page and expose section links without requiring JavaScript. */
 export function processNavigation(html: string): string {
   const canonical = html.match(/<link rel="canonical" href="([^"]+)"/u)?.[1];
@@ -22,10 +43,9 @@ export function processNavigation(html: string): string {
     );
   }
 
-  // A source link to ./index.md means the parent overview. SSG moves each
-  // chapter into its own directory but leaves this particular link at ./index.html.
-  html = html.replace(/<div class="tx-pager">([\s\S]*?)<\/div>/gu, (pager) =>
-    pager.replaceAll('href="./index.html"', 'href="../index.html"'),
+  html = html.replace(
+    /<div class="tx-pager">([\s\S]*?)<\/div>/gu,
+    processPager,
   );
 
   // Entry pages already supply their own overview. Preserve a native TOC if

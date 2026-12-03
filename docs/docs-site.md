@@ -22,8 +22,8 @@ running as a Vite plugin, and is served by a Cloudflare Worker as static assets.
 | `deploy/docs/` | the Cloudflare project: `cloudflare.config.ts` (Worker, domain) and `wrangler.config.ts` (assets directory) for the `cf` CLI |
 
 Navigation is explicit: add a new page to the `navigation` array in
-`vite.docs.config.ts`, under one of the Start, Tutorial, Guides, Reference or
-Project groups.
+`vite.docs.config.ts`, under one of the Start, Tutorial, Going Further, Guides,
+Reference or Project groups.
 
 ## Writing pages
 
@@ -41,6 +41,12 @@ Project groups.
 - Diagrams are inline SVG inside `<figure class="tx-diagram">`, using the
   `d-box`, `d-accent`, `d-amber`, `d-mint`, `d-line` and `d-text` classes so
   they follow the light and dark themes.
+- Wrap a list of linked pages in `<div class="tx-chapters">` to render each
+  item as a tile; the first link names the tile and the rest of the item is
+  its description.
+- End a tutorial chapter with a `<div class="tx-pager">` holding
+  `[← Previous title](...)` and `[Next title →](...)`. The build turns the
+  arrows into labelled previous and next tiles. Do not number chapters.
 - Code shown as tool output should be real output. When documenting syntax that
   is not implemented yet, mark it as upcoming.
 

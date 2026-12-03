@@ -126,73 +126,87 @@ Rules:
 
 ## Color
 
-The palette comes straight from the mark. **Nix blues** carry links, buttons
-and focus; **Haskell purples** appear in the mark and
-"important" callouts. **Annotation Amber** has one job: it marks type-only
-syntax, everything the compiler erases. Surfaces are cool neutrals around the
-mark's ink tile, never cream or pure black.
+The interface has one accent and one signal. **Glacier** carries links,
+buttons, focus and the current page. **Annotation Amber** has one job: it marks
+type-only syntax, everything the compiler erases. Everything else is cool
+neutral glass over a soft field of light. The mark keeps its own Nix blues and
+Haskell purples; they belong to the logo files, not to the interface.
 
-### Core
+### Accent and signal
 
 <div class="tx-swatches">
-<div class="tx-swatch"><i style="background:#5277C3"></i><b>Nix Blue</b><code>#5277C3</code></div>
-<div class="tx-swatch"><i style="background:#3F65B5"></i><b>Nix Deep</b><code>#3F65B5</code></div>
-<div class="tx-swatch"><i style="background:#2F4F96"></i><b>Nix Deeper</b><code>#2F4F96</code></div>
-<div class="tx-swatch"><i style="background:#7EBAE4"></i><b>Snow Blue</b><code>#7EBAE4</code></div>
-<div class="tx-swatch"><i style="background:#5E5086"></i><b>Haskell Purple</b><code>#5E5086</code></div>
-<div class="tx-swatch"><i style="background:#8F4E8B"></i><b>Haskell Magenta</b><code>#8F4E8B</code></div>
-<div class="tx-swatch"><i style="background:#453A62"></i><b>Haskell Ink</b><code>#453A62</code></div>
+<div class="tx-swatch"><i style="background:#2457C5"></i><b>Glacier</b><code>#2457C5</code></div>
+<div class="tx-swatch"><i style="background:#183F99"></i><b>Glacier Deep</b><code>#183F99</code></div>
+<div class="tx-swatch"><i style="background:#8FB2FF"></i><b>Glacier Light</b><code>#8FB2FF</code></div>
 <div class="tx-swatch"><i style="background:#F2B441"></i><b>Annotation Amber</b><code>#F2B441</code></div>
 <div class="tx-swatch"><i style="background:#8A5A00"></i><b>Amber 700</b><code>#8A5A00</code></div>
+<div class="tx-swatch"><i style="background:#276B54"></i><b>Sage (tip)</b><code>#276B54</code></div>
+<div class="tx-swatch"><i style="background:#B0432C"></i><b>Ember (important)</b><code>#B0432C</code></div>
 </div>
 
 ### Neutrals
 
 <div class="tx-swatches">
-<div class="tx-swatch"><i style="background:#0A0E1A"></i><b>Ink 950</b><code>#0A0E1A</code></div>
-<div class="tx-swatch"><i style="background:#0E1424"></i><b>Ink 900 (tile)</b><code>#0E1424</code></div>
-<div class="tx-swatch"><i style="background:#131B2E"></i><b>Ink 850</b><code>#131B2E</code></div>
-<div class="tx-swatch"><i style="background:#27324B"></i><b>Ink 700</b><code>#27324B</code></div>
-<div class="tx-swatch"><i style="background:#505B74"></i><b>Slate 600</b><code>#505B74</code></div>
-<div class="tx-swatch"><i style="background:#9AA6BF"></i><b>Slate 300</b><code>#9AA6BF</code></div>
-<div class="tx-swatch"><i style="background:#DCE1EB"></i><b>Line</b><code>#DCE1EB</code></div>
-<div class="tx-swatch"><i style="background:#EDF0F6"></i><b>Mist</b><code>#EDF0F6</code></div>
-<div class="tx-swatch"><i style="background:#F7F8FB"></i><b>Paper</b><code>#F7F8FB</code></div>
+<div class="tx-swatch"><i style="background:#0B0D11"></i><b>Ink 950</b><code>#0B0D11</code></div>
+<div class="tx-swatch"><i style="background:#0E1117"></i><b>Ink 900 (code)</b><code>#0E1117</code></div>
+<div class="tx-swatch"><i style="background:#141820"></i><b>Ink 850</b><code>#141820</code></div>
+<div class="tx-swatch"><i style="background:#262C38"></i><b>Ink 700</b><code>#262C38</code></div>
+<div class="tx-swatch"><i style="background:#545B69"></i><b>Slate 600</b><code>#545B69</code></div>
+<div class="tx-swatch"><i style="background:#A3A9B5"></i><b>Slate 300</b><code>#A3A9B5</code></div>
+<div class="tx-swatch"><i style="background:#D5DAE2"></i><b>Line</b><code>#D5DAE2</code></div>
+<div class="tx-swatch"><i style="background:#F4F6F9"></i><b>Mist</b><code>#F4F6F9</code></div>
+<div class="tx-swatch"><i style="background:#E9ECF0"></i><b>Frost</b><code>#E9ECF0</code></div>
 </div>
 
 ### Theme tokens
 
 | Token | Light | Dark |
 | --- | --- | --- |
-| `primary` | Nix Deep `#3F65B5` | `#93B4EE` |
-| `primaryHover` | Nix Deeper `#2F4F96` | `#B9CEF5` |
-| `background` | Paper `#F7F8FB` | Ink 950 `#0A0E1A` |
-| `backgroundAlt` | Mist `#EDF0F6` | Ink 850 `#131B2E` |
-| `text` | `#141A2B` | `#E4E9F4` |
-| `textMuted` | Slate 600 `#505B74` | Slate 300 `#9AA6BF` |
-| `border` | Line `#DCE1EB` | Ink 700 `#27324B` |
-| `codeBackground` | Ink 900 `#0E1424` | Ink 900 `#0E1424` |
+| `primary` | Glacier `#2457C5` | Glacier Light `#8FB2FF` |
+| `primaryHover` | Glacier Deep `#183F99` | `#B8CDFF` |
+| `background` | Frost `#E9ECF0` | Ink 950 `#0B0D11` |
+| `backgroundAlt` | Mist `#F4F6F9` | Ink 850 `#141820` |
+| `text` | `#0F1218` | `#E7E9EE` |
+| `textMuted` | Slate 600 `#545B69` | Slate 300 `#A3A9B5` |
+| `border` | Line `#D5DAE2` | Ink 700 `#262C38` |
+| `codeBackground` | Ink 900 `#0E1117` | Ink 900 `#0E1117` |
 
-The home page hero and the closing call to action sit on an Ink 900 band in
-both schemes, the same tile the app icon uses. Its primary button is Annotation
-Amber with Ink 950 text.
+### Glass
+
+Surfaces are frosted tiles, not flat panels. The page background is Frost (or
+Ink 950) under three large, desaturated fields of light (steel, sand and sage)
+so the tiles have something soft to refract. The fields never form a visible
+shape.
+
+| Token | Light | Dark | Use |
+| --- | --- | --- | --- |
+| `--tx-glass` | white 56% | `#181C24` 58% | header, sidebar, article, section index, home tiles |
+| `--tx-glass-strong` | white 82% | `#1C2029` 82% | search dialog, hovered tiles, phone drawer |
+| `--tx-raised` | white 88% | white 8.5% | the current page, diagram boxes, copy buttons |
+| `--tx-well` | ink 4.5% | white 4.5% | anything grouped inside a tile: chapters, commands, callouts, tables |
+| `--tx-edge` | white 72% | white 7% | the 1 px light edge on each tile |
+
+Tiles float at a 12 px gap (8 px on phones) with a 20 px radius; wells inside
+them use 14 px, controls 9 px or a full pill.
 
 ### Contrast
 
 All text pairings meet WCAG 2.2 AA (4.5:1 for body text); most meet AAA.
+Light values are measured on glass over Frost (about `#F3F5F8`), dark values
+on glass over Ink 950 (about `#13161C`).
 
 | Pair | Ratio |
 | --- | --- |
-| text `#141A2B` on Paper | 16.31:1 |
-| Slate 600 on Paper | 6.40:1 |
-| Nix Deep on Paper (links) | 5.29:1 |
-| white on Nix Deep (buttons) | 5.61:1 |
-| Amber 700 on Paper | 5.58:1 |
-| `#E4E9F4` on Ink 950 | 15.83:1 |
-| Slate 300 on Ink 950 | 7.87:1 |
-| `#93B4EE` on Ink 950 (dark-mode links) | 9.17:1 |
-| Annotation Amber on Ink 900 (code) | 9.95:1 |
-| comment `#7482A0` on Ink 900 (code) | 4.76:1 |
+| text `#0F1218` on light glass | 17.17:1 |
+| Slate 600 on light glass | 6.25:1 |
+| Glacier on light glass (links) | 5.93:1 |
+| white on Glacier (buttons) | 6.47:1 |
+| Amber 700 on light glass | 5.43:1 |
+| `#E7E9EE` on dark glass | 14.91:1 |
+| Slate 300 on dark glass | 7.68:1 |
+| Glacier Light on dark glass (dark-mode links) | 8.61:1 |
+| Annotation Amber on Ink 900 (code) | 10.24:1 |
+| comment `#7A8292` on Ink 900 (code) | 4.89:1 |
 
 Annotation Amber is for dark surfaces. On light surfaces, use Amber 700
 `#8A5A00` for text.
@@ -215,21 +229,21 @@ so `->` and `::` read exactly as typed. The wordmark is custom drawn.
 
 Code blocks are always Ink 900 so the semantic colors work the same in both
 site themes. The theme, `tynix ink`, follows one idea: **amber is for anything
-the compiler erases.** The other colors come from the mark: purples for
-keywords, blues for names and values.
+the compiler erases.** Every other hue is cool and quiet so that the amber is
+the only thing that stands out.
 
 | Token | Color |
 | --- | --- |
 | type-only syntax: `::`, `type`, `declare`, `forall`, `extends`, `infer`, `as`, type names | Annotation Amber `#F2B441` |
 | gradual types: `dynamic`, `unknown`, `any` | Annotation Amber, italic |
-| keywords: `let`, `in`, `if`, `with`, `rec`, `inherit`, `import` | `#C4ABF0` |
-| strings and paths | `#93D6B5` |
-| attribute names, numbers, `true`, `false`, `null` | `#93B8F2` |
-| lambda parameters | `#E6B3DD` |
-| comments | `#7482A0`, italic |
-| `# @tynix-ignore` / `# @tynix-expected` | Snow `#A9D3F0`, semibold |
-| operators and punctuation | `#8C97B2` |
-| plain text | `#D6DDEC` |
+| keywords: `let`, `in`, `if`, `with`, `rec`, `inherit`, `import` | `#8CB2FF` |
+| strings and paths | `#A6D6B8` |
+| attribute names, numbers, `true`, `false`, `null` | `#7FD0DC` |
+| lambda parameters | `#D9B7C9` |
+| comments | `#7A8292`, italic |
+| `# @tynix-ignore` / `# @tynix-expected` | `#E4E7ED`, semibold |
+| operators and punctuation | `#7F8798` |
+| plain text | `#D5D9E1` |
 
 The colors are Ox Content theme tokens (`--octc-syntax-*`), so blocks the
 built-in highlighter paints (nix, bash, json, yaml, ts) use the same palette.
@@ -252,15 +266,19 @@ language server instead.
 
 ## Imagery and layout
 
-- Use typography, spacing and thin rules to organize documentation. Keep
-  backgrounds flat, with small corner radii for code and controls.
-- The home page leads with installation and a working code example. Group
-  reference links as lists, with clear labels and descriptions.
-- Show the current page in the sidebar. Long articles provide section links
-  in a side index on wide screens and a disclosure within the article on
-  smaller screens.
-- Reserve the mark for identity and the syntax palette for code. Avoid
-  decorative gradients, oversized logos and repeated promotional panels.
-- Diagrams use the theme's surface colors with Nix blue for "process",
-  Amber for "type-level" and Haskell purple for "output".
-- Prefer real code and real diagnostics over illustrations.
+- Build pages from tiles. The header, sidebar, article and section index are
+  separate glass tiles floating at the same gap; the home page is a bento grid
+  of them.
+- Group with wells, spacing and type, never with rules. No divider lines
+  between list items, table rows, sections or the footer, and no accent bars
+  on the edge of callouts or the current page.
+- Order is shown by position. Tutorial chapters, the sidebar and the
+  previous / next tiles carry no step numbers or numbered badges; refer to a
+  chapter by its title and link it.
+- Text and color carry meaning; icons and illustrations do not. Keep vector
+  art to the mark and to diagrams that explain something, and keep diagram
+  boxes as flat filled tiles without outlines.
+- Diagrams use raised glass for plain stages, Glacier for "process", Amber for
+  "type-level" and Sage for "output".
+- Reserve the mark for identity and the syntax palette for code. Prefer real
+  code and real diagnostics over illustrations.

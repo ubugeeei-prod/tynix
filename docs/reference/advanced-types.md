@@ -10,7 +10,7 @@ Hindley-Milner with records: effect rows, linear arrows, capture sets,
 dependent arrows, opaque types, higher-rank polymorphism, kind annotations,
 and macros. It complements [How Checking Works](./type-system-internals.md),
 which covers the core engine, and the tutorial chapters starting at
-[13. Effects](../tutorial/effects.md), which introduce each feature by example.
+[Effects](../tutorial/effects.md), which introduce each feature by example.
 
 Everything here is **erased**. None of these features changes the `.nix` that
 `tynix compile` produces, apart from macros, which expand to ordinary Nix.

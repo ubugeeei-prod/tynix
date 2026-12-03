@@ -1,9 +1,9 @@
 ---
-title: "2. Your first .tynix file"
+title: "Your first .tynix file"
 description: Write a .tynix file, type-check it, compile it to .nix, and read your first diagnostic.
 ---
 
-# 2. Your first .tynix file
+# Your first .tynix file
 
 A `.tynix` file is a Nix expression that may also contain type syntax. In this
 step you write one, check it, and compile it.
@@ -144,8 +144,8 @@ declare "./hello.nix" {
 ```
 
 This says "the module at `./hello.nix` evaluates to a `String`". Other typed
-files that `import ./hello.nix` will see that type. Step 6 covers declarations
-in depth.
+files that `import ./hello.nix` will see that type. [Typing existing .nix](./declarations.md) covers
+declarations in depth.
 
 ## Recap
 
@@ -157,6 +157,6 @@ in depth.
 
 <div class="tx-pager">
 
-[← 1. Install](./install.md) [3. Annotations and inference →](./annotations.md)
+[← Install](./install.md) [Annotations and inference →](./annotations.md)
 
 </div>

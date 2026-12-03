@@ -1,9 +1,9 @@
 ---
-title: "8. Conditional types and infer"
+title: "Conditional types and infer"
 description: Compute types from other types with extends ? : and pull pieces out of a type with infer.
 ---
 
-# 8. Conditional types and infer
+# Conditional types and infer
 
 Sometimes the type you want is a function of another type: "the element type of
 this list", "the return type of that function", "the type of the `port` field
@@ -128,6 +128,6 @@ from 1 to 65535. `port = 70000;` is rejected with
 
 <div class="tx-pager">
 
-[← 7. Generics and HKT](./generics.md) [9. Flakes and packages →](./flakes-and-packages.md)
+[← Generics and HKT](./generics.md) [Flakes and packages →](./flakes-and-packages.md)
 
 </div>

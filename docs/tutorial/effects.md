@@ -1,9 +1,9 @@
 ---
-title: "13. Effects"
+title: "Effects"
 description: See which functions trace, throw, read files, fetch, write to the store, or read the environment, require purity where it matters, and keep flakes pure.
 ---
 
-# 13. Effects
+# Effects
 
 Nix is pure, but evaluation can still *do* things: print a trace, throw,
 read a file, fetch a tarball, write a derivation to the store, or read the
@@ -139,6 +139,6 @@ Take `system` as an input instead, the way `flake-utils` does.
 
 <div class="tx-pager">
 
-[← 12. CI integration](./ci.md) [14. Linearity and captures →](./linear-types.md)
+[← CI integration](./ci.md) [Linearity and captures →](./linear-types.md)
 
 </div>

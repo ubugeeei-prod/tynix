@@ -1,9 +1,9 @@
 ---
-title: "6. Typing existing .nix"
+title: "Typing existing .nix"
 description: Describe untyped .nix modules with .d.tynix declaration files and declare blocks, type builtins, and generate declarations with tynix emit.
 ---
 
-# 6. Typing existing .nix
+# Typing existing .nix
 
 You will not rewrite a whole Nix codebase in `.tynix`, and you do not need to.
 **Declarations** describe the type of a `.nix` file without touching it, the way
@@ -75,7 +75,7 @@ reports `[TC0013] type mismatch: 42 vs String`, pointing at the `42`.
 You did not tell `main.tynix` where `strings.d.tynix` lives. tynix finds the
 **workspace root** (the nearest ancestor directory with `.git`, `flake.nix`,
 `tynix.config.tynix`, `cabal.project` or `pnpm-workspace.yaml`; this is why you ran
-`git init` in step 1) and loads **every** `.d.tynix` file under it. Each
+`git init` during [Install](./install.md)) and loads **every** `.d.tynix` file under it. Each
 `declare` block is keyed by the absolute path of its target, and `import` looks
 that path up. Where the `.d.tynix` file lives is therefore up to you: next to the
 module, or in a `types/` directory.
@@ -255,6 +255,6 @@ path, which is what other modules will import at runtime.
 
 <div class="tx-pager">
 
-[← 5. Gradual typing](./gradual.md) [7. Generics and HKT →](./generics.md)
+[← Gradual typing](./gradual.md) [Generics and HKT →](./generics.md)
 
 </div>

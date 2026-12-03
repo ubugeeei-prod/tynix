@@ -1,9 +1,9 @@
 ---
-title: "12. CI integration"
+title: "CI integration"
 description: Run tynix check-project on every pull request with GitHub Actions or any CI that has Nix, and keep generated .nix files in sync.
 ---
 
-# 12. CI integration
+# CI integration
 
 The last step makes the checker a gate: no pull request merges with a type
 error, and the committed `.nix` output never drifts from its `.tynix` source.
@@ -113,6 +113,6 @@ wired the checker into CI. Some good next reads:
 
 <div class="tx-pager">
 
-[← 11. Projects](./projects.md) [13. Effects →](./effects.md)
+[← Projects](./projects.md) [Effects →](./effects.md)
 
 </div>
