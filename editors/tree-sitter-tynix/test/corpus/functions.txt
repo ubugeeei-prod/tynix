@@ -135,3 +135,50 @@ typed binder with function type
       (variable_expression
         (identifier))
       (integer_expression))))
+
+================================================================================
+typed formals
+================================================================================
+
+{ name :: String, version ? "1", tags :: List String ? [ ], ... }: name
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (function_expression
+    (formals
+      (formal
+        (identifier)
+        (type_identifier))
+      (formal
+        (identifier)
+        (string_expression
+          (string_fragment)))
+      (formal
+        (identifier)
+        (type_application
+          (type_identifier)
+          (type_identifier))
+        (list_expression))
+      (ellipses))
+    (variable_expression
+      (identifier))))
+
+================================================================================
+attribute set signature is not a formal
+================================================================================
+
+{ a :: Int; a = 1; }
+
+--------------------------------------------------------------------------------
+
+(source_code
+  (attrset_expression
+    (binding_set
+      (type_signature
+        (identifier)
+        (type_identifier))
+      (binding
+        (attrpath
+          (identifier))
+        (integer_expression)))))

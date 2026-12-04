@@ -65,7 +65,12 @@ module.exports = grammar({
 
   inline: ($) => [$._type_union, $._type_app],
 
-  conflicts: ($) => [[$.typed_parameter, $.variable_expression]],
+  conflicts: ($) => [
+    [$.typed_parameter, $.variable_expression],
+    // `{ a :: T; ... }` is an attribute set with a signature, `{ a :: T, ... }:`
+    // a typed formal; only the token after the type tells them apart.
+    [$._signature_name, $.formal],
+  ],
 
   rules: {
     source_code: ($) =>
@@ -298,9 +303,12 @@ module.exports = grammar({
         seq("{", field("ellipses", $.ellipses), optional(","), "}"),
       ),
 
+    // `{ name :: String, version ? "1" }`: a formal may carry an erased
+    // annotation before its default.
     formal: ($) =>
       seq(
         field("name", $.identifier),
+        optional(seq("::", field("type", $._type))),
         optional(seq("?", field("default", $._expression))),
       ),
 
