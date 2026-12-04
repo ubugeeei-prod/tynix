@@ -153,10 +153,11 @@ jobs:
     timeout-minutes: 20
     permissions:
       contents: read
-    # Deployment is not done here: Cloudflare Workers Builds (Git integration)
-    # builds and deploys tynix.dev on every push to main, so no Cloudflare
-    # token is stored in GitHub. This job checks the same build and validates
-    # the Worker config and assets without credentials.
+    # Deployment is not done here, so no Cloudflare token is stored in GitHub.
+    # tynix.dev deploys through Cloudflare Workers Builds once the Worker is
+    # connected to the repository, or with `pnpm run docs:deploy` (see
+    # docs/docs-site.md). This job checks the same build and validates the
+    # Worker config and assets without credentials.
     steps:
       - name: Check out sources
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

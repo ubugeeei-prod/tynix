@@ -105,12 +105,18 @@ itself:
 | Build command | `pnpm install --frozen-lockfile && pnpm run docs:build` |
 | Deploy command | `pnpm run docs:deploy` |
 | Preview deploy command | `pnpm run docs:preview` |
-| Path includes | `docs/**`, `deploy/docs/**`, `vite.docs.config.ts`, `package.json`, `pnpm-lock.yaml` |
+| Path includes | `docs/**`, `deploy/docs/**`, `editors/vscode/syntaxes/**`, `vite.docs.config.ts`, `package.json`, `pnpm-lock.yaml` |
 
 The GitHub side only needs the Cloudflare GitHub App installed on the
 repository. Connect the Worker once, after its first `cf deploy`, from the
-dashboard (Workers & Pages, `tynix`, Settings, Builds, Connect) or with
-`cf builds workers create` using the values above.
+dashboard (Workers & Pages, `tynix`, Settings, Builds, Connect) using the
+values above. The dashboard also creates the build token the deploy runs
+with; `cf builds workers create` needs an existing token, and a `cf auth login`
+session cannot create one.
+
+Until the Worker is connected, a push to `main` deploys nothing: run
+`pnpm run docs:deploy` after merging. The Builds section of the Worker's
+settings shows whether it is connected.
 
 The Docs workflow in `.github/workflows/docs.yml` runs the same
 `pnpm run docs:build` and `pnpm run docs:check-deploy` on every pull request,
